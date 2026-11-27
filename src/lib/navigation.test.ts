@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isActive, NAV_ITEMS } from './navigation'
+import { isActive, NAV_ITEMS, visibleNavItems } from './navigation'
 
 describe('isActive', () => {
   it('matches the exact path', () => {
@@ -23,5 +23,22 @@ describe('NAV_ITEMS', () => {
   it('has a unique href per item', () => {
     const hrefs = NAV_ITEMS.map((item) => item.href)
     expect(new Set(hrefs).size).toBe(hrefs.length)
+  })
+})
+
+describe('visibleNavItems', () => {
+  it('shows the admin-only items to admins', () => {
+    expect(visibleNavItems(['admin']).map((item) => item.href)).toContain('/equipe')
+  })
+
+  it('hides the admin-only items from managers', () => {
+    const hrefs = visibleNavItems(['manager']).map((item) => item.href)
+
+    expect(hrefs).not.toContain('/equipe')
+    expect(hrefs).toContain('/produits')
+  })
+
+  it('hides the admin-only items while the session is loading', () => {
+    expect(visibleNavItems(undefined).map((item) => item.href)).not.toContain('/equipe')
   })
 })

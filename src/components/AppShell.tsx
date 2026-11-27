@@ -5,12 +5,12 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { logout } from '@/features/auth/api'
 import { useSession } from '@/features/auth/useSession'
-import { isActive, NAV_ITEMS } from '@/lib/navigation'
+import { isActive, visibleNavItems } from '@/lib/navigation'
 import { Icon, type IconName } from './ui/Icon'
 
 function navIconName(href: string): IconName {
   const name = href.replace('/', '')
-  const known: IconName[] = ['dashboard', 'produits', 'categories', 'ventes-flash', 'bannieres', 'commandes', 'devis', 'parametres']
+  const known: IconName[] = ['dashboard', 'produits', 'categories', 'ventes-flash', 'bannieres', 'commandes', 'devis', 'parametres', 'equipe']
 
   return (known as string[]).includes(name) ? (name as IconName) : 'dashboard'
 }
@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Navigation du back-office">
           <ul className="flex flex-col gap-0.5">
-            {NAV_ITEMS.map((item) => {
+            {visibleNavItems(user?.roles).map((item) => {
               const active = isActive(item.href, pathname)
               const iconName = navIconName(item.href)
 
