@@ -39,6 +39,18 @@ describe('AppShell', () => {
     }
   })
 
+  it('hides admin-only nav items from managers', () => {
+    vi.mocked(sessionHook.useSession).mockReturnValue({
+      data: { user: { id: 2, name: 'Gérant', email: 'manager@metalmarket.ci', roles: ['manager'], is_active: true } },
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } as any)
+
+    render(<AppShell>Contenu</AppShell>)
+
+    expect(screen.queryByRole('link', { name: 'Équipe' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Produits' })).toBeInTheDocument()
+  })
+
   it('marks the current section as active', () => {
     render(<AppShell>Contenu</AppShell>)
 
