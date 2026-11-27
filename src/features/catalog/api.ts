@@ -1,0 +1,62 @@
+import { adminApiFetch } from '@/lib/adminApiClient'
+import type { Category, CategoryPayload, Paginated, Product, ProductFormValues } from './types'
+
+export async function fetchCategories(): Promise<Category[]> {
+  const { data } = await adminApiFetch<{ data: Category[] }>('/categories')
+  return data
+}
+
+export async function createCategory(payload: CategoryPayload): Promise<Category> {
+  const { data } = await adminApiFetch<{ data: Category }>('/categories', { method: 'POST', body: payload })
+  return data
+}
+
+export async function updateCategory(id: number, payload: CategoryPayload): Promise<Category> {
+  const { data } = await adminApiFetch<{ data: Category }>(`/categories/${id}`, { method: 'PUT', body: payload })
+  return data
+}
+
+export async function deleteCategory(id: number): Promise<void> {
+  await adminApiFetch(`/categories/${id}`, { method: 'DELETE' })
+}
+
+export async function fetchProducts(page = 1): Promise<Paginated<Product>> {
+  return adminApiFetch<Paginated<Product>>(`/products?page=${page}`)
+}
+
+/** Shapes the admin product form into the body the backend's sync-variants endpoint expects. */
+export function toProductPayload(values: ProductFormValues) {
+  return {
+    category_id: values.category_id,
+    name: values.name,
+    slug: values.slug.trim() === '' ? undefined : values.slug,
+    description: values.description.trim() === '' ? null : values.description,
+    image_path: values.image_path.trim() === '' ? null : values.image_path,
+    is_featured: values.is_featured,
+    is_active: values.is_active,
+    variants: values.variants.map((variant) => ({
+      ...(variant.id !== undefined ? { id: variant.id } : {}),
+      label: variant.label,
+      sku: variant.sku,
+      unit: variant.unit,
+      price: variant.price,
+      compare_at_price: variant.compare_at_price,
+      stock_quantity: variant.stock_quantity,
+      is_active: variant.is_active,
+    })),
+  }
+}
+
+export async function createProduct(values: ProductFormValues): Promise<Product> {
+  const { data } = await adminApiFetch<{ data: Product }>('/products', { method: 'POST', body: toProductPayload(values) })
+  return data
+}
+
+export async function updateProduct(id: number, values: ProductFormValues): Promise<Product> {
+  const { data } = await adminApiFetch<{ data: Product }>(`/products/${id}`, { method: 'PUT', body: toProductPayload(values) })
+  return data
+}
+
+export async function deleteProduct(id: number): Promise<void> {
+  await adminApiFetch(`/products/${id}`, { method: 'DELETE' })
+}
