@@ -181,6 +181,7 @@ export function CategoriesAdmin() {
             </label>
             <input
               id="category-name"
+              placeholder="ex. Fer & acier"
               required
               value={form.name}
               onChange={(event) => setForm({ ...form, name: event.target.value })}
@@ -217,6 +218,7 @@ export function CategoriesAdmin() {
             </label>
             <input
               id="category-icon"
+              placeholder="ex. 🏗️"
               value={form.icon}
               onChange={(event) => setForm({ ...form, icon: event.target.value })}
               className="rounded-md border border-border px-3 py-2"
@@ -229,6 +231,7 @@ export function CategoriesAdmin() {
             </label>
             <input
               id="category-sort-order"
+              placeholder="ex. 1"
               inputMode="numeric"
               value={form.sort_order}
               onChange={(event) => setForm({ ...form, sort_order: event.target.value })}

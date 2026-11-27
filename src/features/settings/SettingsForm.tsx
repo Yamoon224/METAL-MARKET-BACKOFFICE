@@ -10,13 +10,14 @@ import { fetchSettings, updateSettings } from './api'
 interface FieldDef {
   key: string
   label: string
+  placeholder: string
 }
 
 const FIELDS: FieldDef[] = [
-  { key: 'phone', label: 'Téléphone' },
-  { key: 'whatsapp_number', label: 'Numéro WhatsApp' },
-  { key: 'address', label: 'Adresse' },
-  { key: 'opening_hours', label: "Horaires d'ouverture" },
+  { key: 'phone', label: 'Téléphone', placeholder: '+225 07 07 20 97 79' },
+  { key: 'whatsapp_number', label: 'Numéro WhatsApp', placeholder: '2250707209779' },
+  { key: 'address', label: 'Adresse', placeholder: 'ex. Zone industrielle, Abidjan' },
+  { key: 'opening_hours', label: "Horaires d'ouverture", placeholder: 'ex. Lun - Sam, 8h - 18h' },
 ]
 
 export function SettingsForm() {
@@ -95,6 +96,7 @@ export function SettingsForm() {
               id={field.key}
               name={field.key}
               type="text"
+              placeholder={field.placeholder}
               value={values[field.key] ?? ''}
               onChange={(event) => handleChange(field.key, event.target.value)}
               className="rounded-md border border-border px-3 py-2"

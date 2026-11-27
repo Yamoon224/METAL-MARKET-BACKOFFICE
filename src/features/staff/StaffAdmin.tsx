@@ -212,6 +212,7 @@ function StaffTable() {
             </label>
             <input
               id="staff-name"
+              placeholder="ex. Awa Koné"
               required
               value={form.name}
               onChange={(event) => setForm({ ...form, name: event.target.value })}
@@ -226,6 +227,7 @@ function StaffTable() {
             </label>
             <input
               id="staff-email"
+              placeholder="ex. awa@metal-market.ci"
               type="email"
               required
               value={form.email}
@@ -243,7 +245,7 @@ function StaffTable() {
               id="staff-password"
               type="password"
               autoComplete="new-password"
-              placeholder={editing ? 'laisser vide pour ne pas changer' : ''}
+              placeholder={editing ? 'laisser vide pour ne pas changer' : 'Au moins 8 caractères'}
               value={form.password}
               onChange={(event) => setForm({ ...form, password: event.target.value })}
               className="rounded-md border border-border px-3 py-2"

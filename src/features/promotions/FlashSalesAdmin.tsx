@@ -276,6 +276,7 @@ export function FlashSalesAdmin() {
             <input
               required
               value={form.name}
+              placeholder="ex. Ventes flash du week-end"
               onChange={(event) => setForm((f) => ({ ...f, name: event.target.value }))}
               className="rounded-md border border-border px-3 py-2"
             />
