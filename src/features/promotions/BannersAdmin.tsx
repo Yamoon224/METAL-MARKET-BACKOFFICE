@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { DataTable, type Column, type Row } from '@/components/ui/DataTable'
 import { Modal } from '@/components/ui/Modal'
 import { ApiError } from '@/lib/apiClient'
+import { ImageUploadField } from '@/features/media/ImageUploadField'
 import { createBanner, deleteBanner, fetchBanners, updateBanner } from './api'
 import type { Banner, BannerPayload } from './types'
 
@@ -202,11 +203,10 @@ export function BannersAdmin() {
             />
           </Field>
 
-          <Field label="Image (URL)" error={fieldErrors.image_path}>
-            <input
+          <Field label="Image" error={fieldErrors.image_path}>
+            <ImageUploadField
               value={form.image_path ?? ''}
-              onChange={(event) => setForm((f) => ({ ...f, image_path: event.target.value }))}
-              className="rounded-md border border-border px-3 py-2"
+              onChange={(url) => setForm((f) => ({ ...f, image_path: url }))}
             />
           </Field>
 
