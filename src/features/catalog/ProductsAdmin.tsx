@@ -8,6 +8,7 @@ import { DataTable, type Row } from '@/components/ui/DataTable'
 import { Modal } from '@/components/ui/Modal'
 import { moneyCell } from '@/lib/table/cells'
 import { ApiError } from '@/lib/apiClient'
+import { ImageUploadField } from '@/features/media/ImageUploadField'
 import { createProduct, deleteProduct, fetchCategories, fetchProducts, updateProduct } from './api'
 import type { Category, Product, ProductFormValues, VariantFormValues } from './types'
 
@@ -323,13 +324,12 @@ export function ProductsAdmin() {
 
             <div className="flex flex-col gap-1">
               <label htmlFor="product-image" className="text-sm font-medium">
-                Image (URL)
+                Image
               </label>
-              <input
+              <ImageUploadField
                 id="product-image"
                 value={form.image_path}
-                onChange={(event) => setForm({ ...form, image_path: event.target.value })}
-                className="rounded-md border border-border px-3 py-2"
+                onChange={(url) => setForm({ ...form, image_path: url })}
               />
             </div>
           </div>
