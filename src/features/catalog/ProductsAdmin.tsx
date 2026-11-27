@@ -297,6 +297,7 @@ export function ProductsAdmin() {
               </label>
               <input
                 id="product-name"
+                placeholder="ex. Fer à béton HA"
                 required
                 value={form.name}
                 onChange={(event) => setForm({ ...form, name: event.target.value })}
@@ -340,6 +341,7 @@ export function ProductsAdmin() {
             </label>
             <textarea
               id="product-description"
+              placeholder="Décrivez le produit : usage, caractéristiques…"
               rows={3}
               value={form.description}
               onChange={(event) => setForm({ ...form, description: event.target.value })}

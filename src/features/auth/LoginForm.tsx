@@ -81,6 +81,7 @@ export function LoginForm() {
           name="email"
           type="email"
           autoComplete="username"
+          placeholder="ex. admin@metal-market.ci"
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -102,6 +103,7 @@ export function LoginForm() {
           name="password"
           type="password"
           autoComplete="current-password"
+          placeholder="Votre mot de passe"
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
