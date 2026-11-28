@@ -70,13 +70,13 @@ describe('AppShell', () => {
     expect(screen.getByText('Contenu de la page')).toBeInTheDocument()
   })
 
-  it('logs out and redirects to /login', async () => {
+  it('logs out and redirects to the login page (/)', async () => {
     const user = userEvent.setup()
     render(<AppShell>Contenu</AppShell>)
 
     await user.click(screen.getByRole('button', { name: /déconnexion/i }))
 
     expect(authApi.logout).toHaveBeenCalled()
-    expect(pushMock).toHaveBeenCalledWith('/login')
+    expect(pushMock).toHaveBeenCalledWith('/')
   })
 })

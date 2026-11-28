@@ -6,7 +6,8 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const hasSession = request.cookies.has(ADMIN_TOKEN_COOKIE)
 
-  if (pathname === '/login') {
+  // The login form is served at the site root; /login only exists to keep old links working.
+  if (pathname === '/') {
     if (hasSession) {
       return NextResponse.redirect(new URL('/dashboard', request.url))
     }
@@ -14,8 +15,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
+  if (pathname === '/login') {
+    return NextResponse.redirect(new URL(hasSession ? '/dashboard' : '/', request.url))
+  }
+
   if (!hasSession) {
-    const loginUrl = new URL('/login', request.url)
+    const loginUrl = new URL('/', request.url)
     loginUrl.searchParams.set('next', pathname)
 
     return NextResponse.redirect(loginUrl)

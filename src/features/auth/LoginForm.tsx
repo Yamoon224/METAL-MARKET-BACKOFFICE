@@ -21,6 +21,7 @@ function safeNextPath(next: string | null): string {
     const isSafe =
       url.origin === window.location.origin &&
       url.pathname !== '/login' &&
+      url.pathname !== '/' &&
       path.startsWith('/') &&
       !path.startsWith('//') &&
       !path.startsWith('/\\')
