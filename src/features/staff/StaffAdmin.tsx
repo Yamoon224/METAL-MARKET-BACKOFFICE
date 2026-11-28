@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { DataTable, type Row } from '@/components/ui/DataTable'
 import { Modal } from '@/components/ui/Modal'
+import { PasswordInput } from '@/components/ui/PasswordInput'
 import { useSession } from '@/features/auth/useSession'
 import { ApiError } from '@/lib/apiClient'
 import { createStaffMember, deleteStaffMember, fetchStaff, updateStaffMember } from './api'
@@ -241,14 +242,12 @@ function StaffTable() {
             <label htmlFor="staff-password" className="text-sm font-medium">
               Mot de passe
             </label>
-            <input
+            <PasswordInput
               id="staff-password"
-              type="password"
               autoComplete="new-password"
               placeholder={editing ? 'laisser vide pour ne pas changer' : 'Au moins 8 caractères'}
               value={form.password}
               onChange={(event) => setForm({ ...form, password: event.target.value })}
-              className="rounded-md border border-border px-3 py-2"
             />
             <FieldErrors messages={fieldErrors.password} />
           </div>
