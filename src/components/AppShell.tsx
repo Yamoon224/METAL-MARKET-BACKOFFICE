@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   async function handleLogout() {
     await logout()
-    router.push('/login')
+    router.push('/')
   }
 
   return (
