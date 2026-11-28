@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { DataTable, type Row } from '@/components/ui/DataTable'
 import { Modal } from '@/components/ui/Modal'
 import { PasswordInput } from '@/components/ui/PasswordInput'
+import { SearchSelect } from '@/components/ui/SearchSelect'
 import { useSession } from '@/features/auth/useSession'
 import { ApiError } from '@/lib/apiClient'
 import { createStaffMember, deleteStaffMember, fetchStaff, updateStaffMember } from './api'
@@ -256,18 +257,12 @@ function StaffTable() {
             <label htmlFor="staff-role" className="text-sm font-medium">
               Rôle
             </label>
-            <select
+            <SearchSelect
               id="staff-role"
               value={form.role}
-              onChange={(event) => setForm({ ...form, role: event.target.value as StaffRole })}
-              className="rounded-md border border-border px-3 py-2"
-            >
-              {(Object.keys(ROLE_LABELS) as StaffRole[]).map((role) => (
-                <option key={role} value={role}>
-                  {ROLE_LABELS[role]}
-                </option>
-              ))}
-            </select>
+              onChange={(value) => setForm({ ...form, role: value as StaffRole })}
+              options={(Object.keys(ROLE_LABELS) as StaffRole[]).map((role) => ({ value: role, label: ROLE_LABELS[role] }))}
+            />
             <FieldErrors messages={fieldErrors.role} />
           </div>
 

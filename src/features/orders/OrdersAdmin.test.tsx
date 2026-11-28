@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { chooseOption } from '@/test/selectOption'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ApiError } from '@/lib/apiClient'
@@ -110,7 +111,7 @@ describe('OrdersAdmin', () => {
     await screen.findByText('CMD-ABC123')
     await user.click(screen.getByRole('button', { name: /voir la commande/i }))
 
-    await user.selectOptions(screen.getByLabelText('Statut'), 'confirmed')
+    await chooseOption(user, screen.getByLabelText('Statut'), 'Confirmée')
     await user.click(screen.getByRole('button', { name: /mettre à jour le statut/i }))
 
     expect(await screen.findByText('Transition impossible.')).toBeInTheDocument()

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { chooseOption } from '@/test/selectOption'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ApiError } from '@/lib/apiClient'
@@ -71,8 +72,8 @@ describe('FlashSalesAdmin', () => {
     await user.click(screen.getByRole('button', { name: /ajouter un article/i }))
 
     const selects = screen.getAllByRole('combobox')
-    await user.selectOptions(selects[0], '10')
-    await user.selectOptions(selects[1], '11')
+    await chooseOption(user, selects[0], /Ø12/)
+    await chooseOption(user, selects[1], /Ø14/)
 
     const priceInputs = screen.getAllByPlaceholderText('Prix promo')
     await user.type(priceInputs[0], '8000')
@@ -107,7 +108,7 @@ describe('FlashSalesAdmin', () => {
 
     await user.click(screen.getByRole('button', { name: /ajouter un article/i }))
     const selects = screen.getAllByRole('combobox')
-    await user.selectOptions(selects[1], '11')
+    await chooseOption(user, selects[1], /Ø14/)
     const priceInputs = screen.getAllByPlaceholderText('Prix promo')
     await user.type(priceInputs[1], '7000')
 

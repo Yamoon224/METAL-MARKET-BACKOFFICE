@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AppShell } from './AppShell'
 import { NAV_ITEMS } from '@/lib/navigation'
@@ -61,7 +61,7 @@ describe('AppShell', () => {
   it("shows the connected user's name", () => {
     render(<AppShell>Contenu</AppShell>)
 
-    expect(screen.getByText('Admin')).toBeInTheDocument()
+    expect(screen.getAllByText('Admin').length).toBeGreaterThan(0)
   })
 
   it('renders the page content', () => {
@@ -74,9 +74,44 @@ describe('AppShell', () => {
     const user = userEvent.setup()
     render(<AppShell>Contenu</AppShell>)
 
+    await user.click(screen.getAllByRole('button', { name: /menu utilisateur/i })[0])
     await user.click(screen.getByRole('button', { name: /déconnexion/i }))
 
     expect(authApi.logout).toHaveBeenCalled()
     expect(pushMock).toHaveBeenCalledWith('/')
+  })
+
+  it('opens the user menu with Profil, Paramètres and Déconnexion', async () => {
+    const user = userEvent.setup()
+    render(<AppShell>Contenu</AppShell>)
+
+    expect(screen.queryByRole('link', { name: 'Profil' })).not.toBeInTheDocument()
+
+    await user.click(screen.getAllByRole('button', { name: /menu utilisateur/i })[0])
+
+    expect(screen.getByRole('link', { name: 'Profil' })).toHaveAttribute('href', '/profil')
+    expect(screen.getAllByRole('link', { name: 'Paramètres' }).some((link) => link.getAttribute('href') === '/parametres')).toBe(true)
+    expect(screen.getByRole('button', { name: /déconnexion/i })).toBeInTheDocument()
+  })
+
+  it('offers quick-access shortcuts in the top bar', () => {
+    render(<AppShell>Contenu</AppShell>)
+
+    const shortcuts = within(screen.getByRole('navigation', { name: 'Raccourcis' }))
+
+    expect(shortcuts.getByRole('link', { name: 'Voir les commandes' })).toHaveAttribute('href', '/commandes')
+    expect(shortcuts.getByRole('link', { name: 'Voir les devis' })).toHaveAttribute('href', '/devis')
+  })
+
+  it('collapses the sidebar to icons and remembers the choice', async () => {
+    const user = userEvent.setup()
+    window.localStorage.clear()
+    render(<AppShell>Contenu</AppShell>)
+
+    await user.click(screen.getByRole('button', { name: 'Réduire le menu' }))
+
+    expect(screen.getByRole('button', { name: 'Agrandir le menu' })).toBeInTheDocument()
+    expect(window.localStorage.getItem('mm-backoffice-sidebar-collapsed')).toBe('1')
+    window.localStorage.clear()
   })
 })
