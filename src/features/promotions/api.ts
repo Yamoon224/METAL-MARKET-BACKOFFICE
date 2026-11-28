@@ -59,7 +59,7 @@ const MAX_VARIANT_PAGES = 5
 /**
  * Flattens every variant across the (paginated) product catalog into pickable
  * options. No dedicated "list all variants" endpoint exists yet, so this
- * walks a handful of product pages — fine for a small-to-medium catalog, but
+ * walks a handful of product pages - fine for a small-to-medium catalog, but
  * a catalog large enough to exceed MAX_VARIANT_PAGES * page-size would need a
  * real endpoint instead of this workaround.
  */

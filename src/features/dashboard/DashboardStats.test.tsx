@@ -19,7 +19,7 @@ const DATA: DashboardData = {
   orders_total: 17,
   revenue_total: 1_250_000,
   days: 30,
-  low_stock: [{ variant_id: 1, product_name: 'Fer à béton', variant_label: 'Ø12 — barre 12 m', stock_quantity: 4 }],
+  low_stock: [{ variant_id: 1, product_name: 'Fer à béton', variant_label: 'Ø12 - barre 12 m', stock_quantity: 4 }],
   sales_by_day: [
     { date: '2026-11-26', orders: 1, revenue: 500_000 },
     { date: '2026-11-27', orders: 2, revenue: 750_000 },

@@ -33,7 +33,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'lg' }: M
     }
 
     // jsdom (used in tests) doesn't implement showModal/close, and a <dialog>
-    // without its `open` attribute is hidden by the UA stylesheet — fall back
+    // without its `open` attribute is hidden by the UA stylesheet - fall back
     // to toggling the attribute directly so content stays queryable in tests.
     if (open && !dialog.open) {
       if (typeof dialog.showModal === 'function') {
