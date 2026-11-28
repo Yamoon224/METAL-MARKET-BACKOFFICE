@@ -340,7 +340,7 @@ export function FlashSalesAdmin() {
                     </option>
                     {variantOptions.map((option) => (
                       <option key={option.id} value={option.id}>
-                        {option.productName} — {option.label}
+                        {option.productName} - {option.label}
                       </option>
                     ))}
                   </select>

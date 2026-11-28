@@ -380,7 +380,7 @@ export function ProductsAdmin() {
               <div key={variant.id ?? `new-${index}`} className="grid gap-2 rounded-md border border-border p-3 sm:grid-cols-6">
                 <input
                   aria-label={`Libellé variante ${index + 1}`}
-                  placeholder="Libellé (ex: Ø12 — barre 12 m)"
+                  placeholder="Libellé (ex: Ø12 - barre 12 m)"
                   required
                   value={variant.label}
                   onChange={(event) => updateVariantRow(index, { label: event.target.value })}

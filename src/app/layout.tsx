@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Metal Market — Administration",
+  title: "Metal Market - Administration",
   description: "Back-office METAL MARKET : catalogue, ventes flash, commandes, devis.",
 };
 

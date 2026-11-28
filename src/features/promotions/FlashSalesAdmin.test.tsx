@@ -16,8 +16,8 @@ vi.mock('./api', () => ({
 }))
 
 const VARIANTS: VariantOption[] = [
-  { id: 10, label: 'Ø12 — barre 12 m', productName: 'Fer à béton' },
-  { id: 11, label: 'Ø14 — barre 12 m', productName: 'Fer à béton' },
+  { id: 10, label: 'Ø12 - barre 12 m', productName: 'Fer à béton' },
+  { id: 11, label: 'Ø14 - barre 12 m', productName: 'Fer à béton' },
 ]
 
 const FLASH_SALE: FlashSale = {
@@ -26,7 +26,7 @@ const FLASH_SALE: FlashSale = {
   starts_at: '2026-12-01T00:00:00.000000Z',
   ends_at: '2026-12-10T00:00:00.000000Z',
   is_active: true,
-  items: [{ id: 100, product_variant_id: 10, sale_price: 9000, variant_label: 'Ø12 — barre 12 m' }],
+  items: [{ id: 100, product_variant_id: 10, sale_price: 9000, variant_label: 'Ø12 - barre 12 m' }],
 }
 
 function paginated(data: FlashSale[]) {

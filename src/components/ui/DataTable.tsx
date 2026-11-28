@@ -40,7 +40,7 @@ export interface DataTableProps {
   loading?: boolean
   emptyMessage?: string
   searchable?: boolean
-  /** False: the list is already paginated by the server — all received rows are shown and the pager is hidden. */
+  /** False: the list is already paginated by the server - all received rows are shown and the pager is hidden. */
   paginate?: boolean
   pageSize?: PageSize
 }

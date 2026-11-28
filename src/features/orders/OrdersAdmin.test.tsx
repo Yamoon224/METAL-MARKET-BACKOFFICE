@@ -30,7 +30,7 @@ function makeOrder(overrides: Partial<Order> = {}): Order {
         id: 1,
         product_variant_id: 1,
         product_name: 'Fer à béton',
-        variant_label: 'Ø12 — barre 12 m',
+        variant_label: 'Ø12 - barre 12 m',
         unit_price: 5000,
         quantity: 2,
         line_total: 10000,

@@ -25,7 +25,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Only guards pages — API routes under /api/* authenticate themselves
+  // Only guards pages - API routes under /api/* authenticate themselves
   // (they read the cookie directly and return a JSON 401 when absent),
   // so a fetch() call never gets redirected into an HTML login page.
   matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
