@@ -1,5 +1,6 @@
 'use client'
 
+import { SearchSelect } from '@/components/ui/SearchSelect'
 import { useEffect, useState, type FormEvent } from 'react'
 import { ActionIcon } from '@/components/ui/ActionIcon'
 import { Badge } from '@/components/ui/Badge'
@@ -268,22 +269,14 @@ export function ProductsAdmin() {
               <label htmlFor="product-category" className="text-sm font-medium">
                 Catégorie
               </label>
-              <select
+              <SearchSelect
                 id="product-category"
                 required
-                value={form.category_id ?? ''}
-                onChange={(event) => setForm({ ...form, category_id: Number(event.target.value) })}
-                className="rounded-md border border-border px-3 py-2"
-              >
-                <option value="" disabled>
-                  Choisir…
-                </option>
-                {categories.map((category) => (
-                  <option key={category.id} value={category.id}>
-                    {category.name}
-                  </option>
-                ))}
-              </select>
+                placeholder="Choisir une catégorie…"
+                value={form.category_id ? String(form.category_id) : ''}
+                onChange={(value) => setForm({ ...form, category_id: Number(value) })}
+                options={categories.map((category) => ({ value: String(category.id), label: category.name }))}
+              />
               {fieldErrors.category_id?.map((message) => (
                 <p key={message} className="text-sm text-red-700">
                   {message}

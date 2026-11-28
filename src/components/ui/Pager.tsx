@@ -1,5 +1,6 @@
 'use client'
 
+import { SearchSelect } from './SearchSelect'
 import { pageWindow, rangeLabel, type PageWindow } from '@/lib/table/table'
 
 export type PagerSize = number | 'all'
@@ -25,24 +26,21 @@ export interface PagerProps {
 export function Pager({ total, size, sizes, window, onSize, onPage }: PagerProps) {
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-      <label className="flex items-center gap-2 text-brand-700">
+      <div className="flex items-center gap-2 text-brand-700">
         Afficher
-        <select
-          value={String(size)}
-          onChange={(event) => {
-            onSize(event.target.value === 'all' ? 'all' : Number(event.target.value))
-            onPage(1)
-          }}
-          className="rounded-md border border-border bg-background px-2 py-1 text-sm"
-        >
-          {sizes.map((option) => (
-            <option key={option} value={String(option)}>
-              {option === 'all' ? 'Tous' : option}
-            </option>
-          ))}
-        </select>
+        <div className="w-24">
+          <SearchSelect
+            aria-label="Éléments par page"
+            value={String(size)}
+            onChange={(value) => {
+              onSize(value === 'all' ? 'all' : Number(value))
+              onPage(1)
+            }}
+            options={sizes.map((option) => ({ value: String(option), label: option === 'all' ? 'Tous' : String(option) }))}
+          />
+        </div>
         par page
-      </label>
+      </div>
 
       <nav aria-label="Pagination" className="flex items-center gap-2">
         <button type="button" className={buttonClass} disabled={window.page <= 1} onClick={() => onPage(window.page - 1)}>

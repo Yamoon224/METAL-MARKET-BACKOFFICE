@@ -17,6 +17,13 @@ export type IconName =
   | 'trash'
   | 'eye'
   | 'eye-off'
+  | 'chevron-down'
+  | 'chevrons-left'
+  | 'chevrons-right'
+  | 'search'
+  | 'check'
+  | 'external'
+  | 'store'
   | 'plus'
   | 'x'
 
@@ -99,6 +106,18 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M1 1l22 22" />
     </>
   ),
+  'chevron-down': <path d="m6 9 6 6 6-6" />,
+  'chevrons-left': <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />,
+  'chevrons-right': <path d="m6 17 5-5-5-5M13 17l5-5-5-5" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </>
+  ),
+  check: <path d="M20 6 9 17l-5-5" />,
+  external: <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />,
+  store: <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />,
   plus: <path d="M12 5v14M5 12h14" />,
   x: <path d="M18 6 6 18M6 6l12 12" />,
 }

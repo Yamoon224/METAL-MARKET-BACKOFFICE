@@ -1,5 +1,6 @@
 'use client'
 
+import { SearchSelect } from '@/components/ui/SearchSelect'
 import { Fragment, useMemo, useState, type ReactNode } from 'react'
 import {
   cellText,
@@ -186,24 +187,21 @@ export function DataTable({
 
       {paginate && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <label className="flex items-center gap-2 text-brand-700">
+          <div className="flex items-center gap-2 text-brand-700">
             Afficher
-            <select
-              value={String(size)}
-              onChange={(event) => {
-                setSize(event.target.value === 'all' ? 'all' : (Number(event.target.value) as PageSize))
-                setPage(1)
-              }}
-              className="rounded-md border border-border bg-background px-2 py-1 text-sm"
-            >
-              {PAGE_SIZES.map((option) => (
-                <option key={option} value={String(option)}>
-                  {option === 'all' ? 'Tous' : option}
-                </option>
-              ))}
-            </select>
+            <div className="w-24">
+              <SearchSelect
+                aria-label="Lignes par page"
+                value={String(size)}
+                onChange={(value) => {
+                  setSize(value === 'all' ? 'all' : (Number(value) as PageSize))
+                  setPage(1)
+                }}
+                options={PAGE_SIZES.map((option) => ({ value: String(option), label: option === 'all' ? 'Tous' : String(option) }))}
+              />
+            </div>
             lignes
-          </label>
+          </div>
 
           <nav aria-label="Pagination du tableau" className="flex items-center gap-2">
             <button type="button" className={buttonClass} disabled={window.page <= 1} onClick={() => setPage(window.page - 1)}>

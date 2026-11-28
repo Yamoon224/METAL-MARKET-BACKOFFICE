@@ -1,5 +1,6 @@
 'use client'
 
+import { SearchSelect } from '@/components/ui/SearchSelect'
 import { useCallback, useEffect, useState } from 'react'
 import { DataTable, type Column, type Row } from '@/components/ui/DataTable'
 import { Modal } from '@/components/ui/Modal'
@@ -195,20 +196,17 @@ export function QuotesAdmin() {
             )}
 
             <div className="flex items-center justify-end border-t border-border pt-3">
-              <label className="flex items-center gap-2">
-                Statut
-                <select
-                  value={statusDraft}
-                  onChange={(event) => setStatusDraft(event.target.value as QuoteStatus)}
-                  className="rounded-md border border-border bg-background px-2 py-1"
-                >
-                  {STATUS_OPTIONS.map((status) => (
-                    <option key={status} value={status}>
-                      {QUOTE_STATUS_MAP.label[status]}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="flex items-center gap-2">
+                <span>Statut</span>
+                <div className="w-44">
+                  <SearchSelect
+                    aria-label="Statut"
+                    value={statusDraft}
+                    onChange={(value) => setStatusDraft(value as QuoteStatus)}
+                    options={STATUS_OPTIONS.map((status) => ({ value: status, label: QUOTE_STATUS_MAP.label[status] }))}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         )}

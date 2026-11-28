@@ -50,3 +50,34 @@ export async function getSession(): Promise<{ user: AdminUser } | null> {
 
   return parseOrThrow(response)
 }
+
+export interface UpdateProfilePayload {
+  name: string
+  email: string
+}
+
+export interface ChangePasswordPayload {
+  current_password: string
+  password: string
+  password_confirmation: string
+}
+
+export async function updateProfile(payload: UpdateProfilePayload): Promise<{ user: AdminUser }> {
+  const response = await fetch('/api/auth/profile', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+
+  return parseOrThrow(response)
+}
+
+export async function changePassword(payload: ChangePasswordPayload): Promise<void> {
+  const response = await fetch('/api/auth/password', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+
+  return parseOrThrow(response)
+}

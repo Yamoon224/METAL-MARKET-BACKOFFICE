@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { chooseOption } from '@/test/selectOption'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ApiError } from '@/lib/apiClient'
@@ -93,7 +94,7 @@ describe('QuotesAdmin', () => {
     await screen.findByText('DEV-XYZ789')
     await user.click(screen.getByRole('button', { name: /voir le devis/i }))
 
-    await user.selectOptions(screen.getByLabelText('Statut'), 'contacted')
+    await chooseOption(user, screen.getByLabelText('Statut'), 'Contacté')
     await user.click(screen.getByRole('button', { name: /mettre à jour le statut/i }))
 
     expect(await screen.findByText('Statut invalide.')).toBeInTheDocument()

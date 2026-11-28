@@ -1,5 +1,6 @@
 'use client'
 
+import { SearchSelect } from '@/components/ui/SearchSelect'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { ActionIcon } from '@/components/ui/ActionIcon'
@@ -329,21 +330,20 @@ export function FlashSalesAdmin() {
             <div className="flex flex-col gap-2">
               {form.items.map((item, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  <select
-                    required
-                    value={item.product_variant_id}
-                    onChange={(event) => updateItemRow(index, { product_variant_id: Number(event.target.value) })}
-                    className="flex-1 rounded-md border border-border px-3 py-2"
-                  >
-                    <option value="" disabled>
-                      Choisir une variante…
-                    </option>
-                    {variantOptions.map((option) => (
-                      <option key={option.id} value={option.id}>
-                        {option.productName} - {option.label}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="min-w-0 flex-1">
+                    <SearchSelect
+                      required
+                      aria-label={`Variante ${index + 1}`}
+                      placeholder="Choisir une variante…"
+                      searchPlaceholder="Rechercher un produit…"
+                      value={item.product_variant_id ? String(item.product_variant_id) : ''}
+                      onChange={(value) => updateItemRow(index, { product_variant_id: Number(value) })}
+                      options={variantOptions.map((option) => ({
+                        value: String(option.id),
+                        label: `${option.productName} - ${option.label}`,
+                      }))}
+                    />
+                  </div>
                   <input
                     type="number"
                     required

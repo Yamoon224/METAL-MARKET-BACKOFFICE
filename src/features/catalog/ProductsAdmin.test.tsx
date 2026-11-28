@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { chooseOption } from '@/test/selectOption'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ProductsAdmin } from './ProductsAdmin'
@@ -70,7 +71,7 @@ describe('ProductsAdmin', () => {
     await user.click(screen.getByRole('button', { name: /nouveau produit/i }))
 
     const dialog = within(screen.getByRole('dialog'))
-    await user.selectOptions(dialog.getByLabelText(/catégorie/i), '1')
+    await chooseOption(user, dialog.getByLabelText(/catégorie/i), 'Fer & acier')
     await user.type(dialog.getByLabelText(/^nom$/i), 'Tôle bac acier')
 
     await user.type(dialog.getByLabelText(/libellé variante 1/i), 'Longueur 2m')
