@@ -28,5 +28,6 @@ export const config = {
   // Only guards pages - API routes under /api/* authenticate themselves
   // (they read the cookie directly and return a JSON 401 when absent),
   // so a fetch() call never gets redirected into an HTML login page.
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  // Public images (e.g. the login hero) must load before signing in.
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:jpg|jpeg|png|webp|svg|ico)$).*)'],
 }
