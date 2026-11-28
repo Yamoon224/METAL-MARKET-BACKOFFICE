@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/Button'
+import { PasswordInput } from '@/components/ui/PasswordInput'
 import { ApiError } from '@/lib/apiClient'
 import { login } from './api'
 
@@ -98,16 +99,14 @@ export function LoginForm() {
         <label htmlFor="password" className="text-sm font-medium">
           Mot de passe
         </label>
-        <input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="current-password"
           placeholder="Votre mot de passe"
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="rounded-md border border-border px-3 py-2"
         />
         {fieldErrors.password?.map((message) => (
           <p key={message} className="text-sm text-red-700">
