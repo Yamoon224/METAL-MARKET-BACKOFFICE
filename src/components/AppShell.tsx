@@ -87,17 +87,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
 
           <div className="ml-auto flex items-center gap-3">
-            <span className="flex items-center gap-2 text-sm text-brand-900">
+            <span className="flex min-w-0 items-center gap-2 truncate text-sm text-brand-900">
               <Icon name="user" className="h-5 w-5" />
               {user ? user.name : '…'}
             </span>
             <button
               type="button"
               onClick={handleLogout}
+              aria-label="Déconnexion"
               className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-brand-700 hover:bg-surface"
             >
               <Icon name="logout" className="h-4 w-4" />
-              Déconnexion
+              <span className="hidden sm:inline">Déconnexion</span>
             </button>
           </div>
         </header>

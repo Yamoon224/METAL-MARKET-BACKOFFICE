@@ -48,3 +48,23 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Thin, modern scrollbars (vertical and horizontal) in yellow. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #facc15 transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #facc15;
+    border-radius: 9999px;
+  }
+}
