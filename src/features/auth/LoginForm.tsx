@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/Button'
+import { Icon } from '@/components/ui/Icon'
 import { PasswordInput } from '@/components/ui/PasswordInput'
 import { ApiError } from '@/lib/apiClient'
 import { login } from './api'
@@ -67,15 +68,15 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       {formError && (
         <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
           {formError}
         </p>
       )}
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="email" className="text-sm font-medium">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="email" className="text-sm font-medium text-brand-900">
           Email
         </label>
         <input
@@ -87,7 +88,7 @@ export function LoginForm() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="rounded-md border border-border px-3 py-2"
+          className="rounded-full border border-accent-500 px-4 py-2"
         />
         {fieldErrors.email?.map((message) => (
           <p key={message} className="text-sm text-red-700">
@@ -96,8 +97,8 @@ export function LoginForm() {
         ))}
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="password" className="text-sm font-medium">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="password" className="text-sm font-medium text-brand-900">
           Mot de passe
         </label>
         <PasswordInput
@@ -116,7 +117,12 @@ export function LoginForm() {
         ))}
       </div>
 
-      <Button type="submit" disabled={isSubmitting}>
+      <Button
+        type="submit"
+        disabled={isSubmitting}
+        className="w-full py-2.5 text-base font-bold"
+      >
+        <Icon name="login" className="h-4 w-4 text-accent-600" />
         {isSubmitting ? 'Connexion…' : 'Se connecter'}
       </Button>
     </form>

@@ -77,7 +77,7 @@ export function ImageUploadField({ value, onChange, id }: ImageUploadFieldProps)
         placeholder="…ou collez une URL d’image"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-md border border-border px-3 py-2"
+        className="rounded-full border border-accent-500 px-4 py-2"
       />
 
       {uploading && <p className="text-sm text-brand-700">Envoi en cours…</p>}

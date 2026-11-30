@@ -192,7 +192,7 @@ export function SearchSelect({
         disabled={disabled}
         onClick={() => (open ? close() : openPopover())}
         onKeyDown={handleTriggerKeyDown}
-        className={`flex w-full items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 text-left text-sm outline-none transition-colors focus:border-accent-500 focus-visible:ring-2 focus-visible:ring-accent-500/30 disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+        className={`flex w-full items-center justify-between gap-2 rounded-full border border-accent-500 bg-background px-4 py-2 text-left text-sm outline-none transition-colors focus:border-accent-500 focus-visible:ring-2 focus-visible:ring-accent-500/30 disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
       >
         <span className={`truncate ${selected ? 'text-brand-900' : 'text-brand-700/70'}`}>{selected ? selected.label : placeholder}</span>
         <Icon name="chevron-down" className={`h-4 w-4 text-brand-700 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -202,7 +202,7 @@ export function SearchSelect({
         <div
           ref={popoverRef}
           style={{ ...position, maxHeight: POPOVER_MAX_HEIGHT }}
-          className="fixed z-[100] flex min-w-44 flex-col overflow-hidden rounded-lg border border-border bg-background shadow-xl"
+          className="fixed z-[100] flex min-w-44 flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-xl"
         >
           <div className="flex items-center gap-2 border-b border-border px-3">
             <Icon name="search" className="h-4 w-4 text-brand-700" />

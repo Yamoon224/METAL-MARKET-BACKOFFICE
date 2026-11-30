@@ -47,12 +47,17 @@ export default function LoginPage() {
       </section>
 
       <section className="flex items-center justify-center bg-surface px-4 py-10 lg:col-span-5">
-        <Card className="w-full max-w-sm">
-          <p className="mb-4 text-lg font-extrabold leading-none text-brand-900 lg:hidden">
-            METAL<span className="text-accent-500"> MARKET</span>
-          </p>
-          <h1 className="title-gradient mb-1 text-xl font-semibold text-brand-900">Connexion</h1>
-          <p className="mb-6 text-sm text-brand-700">Espace administration METAL MARKET</p>
+        <Card className="w-full max-w-md rounded-3xl p-8 shadow-xl sm:p-10">
+          <div className="mb-6 flex flex-col items-center text-center">
+            <span aria-hidden className="grid h-16 w-16 place-items-center rounded-2xl bg-accent-500 text-2xl font-extrabold text-white shadow-md">
+              MM
+            </span>
+            <p className="mt-3 text-xl font-extrabold leading-none tracking-tight text-brand-900">
+              METAL<span className="text-accent-500"> MARKET</span>
+            </p>
+            <p className="mt-1.5 text-[11px] text-brand-700">Matériaux métalliques, au meilleur prix</p>
+          </div>
+          <h1 className="title-gradient mb-6 w-full! text-center text-2xl font-bold text-brand-900 after:w-full!">Connexion équipe</h1>
           <Suspense fallback={null}>
             <LoginForm />
           </Suspense>

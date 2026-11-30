@@ -99,7 +99,7 @@ export function SettingsForm() {
               placeholder={field.placeholder}
               value={values[field.key] ?? ''}
               onChange={(event) => handleChange(field.key, event.target.value)}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
             {fieldErrors[field.key]?.map((message) => (
               <p key={message} className="text-sm text-red-700">

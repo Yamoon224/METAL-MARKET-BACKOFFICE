@@ -1,4 +1,7 @@
+'use client'
+
 import { useEffect, useSyncExternalStore } from 'react'
+import { APPEARANCE_VARS_KEY } from './appearanceBoot'
 
 /** User-chosen look of the back-office, saved on this device only. */
 export interface Appearance {
@@ -13,7 +16,6 @@ export const ACCENT_PRESETS = ['#c8102e', '#3f7d20', '#2563eb', '#4f46e5', '#933
 export const SURFACE_PRESETS = ['#ffffff', '#f1f5f9', '#1e293b', '#0f172a', '#14532d', '#7f1d1d', '#1d4ed8']
 
 const STORAGE_KEY = 'mm-appearance'
-const VARS_KEY = 'mm-appearance-vars'
 const EVENT = 'mm-appearance-change'
 
 const HEX = /^#[0-9a-f]{6}$/i
@@ -104,10 +106,10 @@ function save(next: Appearance | null) {
   try {
     if (next) {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-      window.localStorage.setItem(VARS_KEY, JSON.stringify(appearanceVars(next)))
+      window.localStorage.setItem(APPEARANCE_VARS_KEY, JSON.stringify(appearanceVars(next)))
     } else {
       window.localStorage.removeItem(STORAGE_KEY)
-      window.localStorage.removeItem(VARS_KEY)
+      window.localStorage.removeItem(APPEARANCE_VARS_KEY)
     }
   } catch {
     // Storage unavailable (private mode): the choice applies for this visit only.
@@ -115,12 +117,6 @@ function save(next: Appearance | null) {
   applyVars(appearanceVars(next ?? DEFAULT_APPEARANCE))
   window.dispatchEvent(new Event(EVENT))
 }
-
-/**
- * Runs before first paint (inlined in <head>) so a saved look never flashes the default one.
- * Kept dependency-free: it only replays the precomputed variables.
- */
-export const APPEARANCE_BOOT_SCRIPT = `try{var v=JSON.parse(localStorage.getItem('${VARS_KEY}')||'null');if(v){var s=document.documentElement.style;for(var k in v)s.setProperty(k,v[k])}}catch(e){}`
 
 export function useAppearance() {
   const appearance = useSyncExternalStore(subscribe, snapshot, () => DEFAULT_APPEARANCE)

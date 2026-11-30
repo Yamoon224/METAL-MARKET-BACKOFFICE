@@ -184,7 +184,7 @@ export function BannersAdmin() {
               value={form.title}
               placeholder="ex. Fer à béton du Ø 8 au Ø 16"
               onChange={(event) => setForm((f) => ({ ...f, title: event.target.value }))}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
           </Field>
 
@@ -193,7 +193,7 @@ export function BannersAdmin() {
               value={form.subtitle ?? ''}
               placeholder="ex. Barres de 12 m livrées sur votre chantier"
               onChange={(event) => setForm((f) => ({ ...f, subtitle: event.target.value }))}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
           </Field>
 
@@ -202,7 +202,7 @@ export function BannersAdmin() {
               value={form.discount_label ?? ''}
               placeholder="ex. Jusqu’à -15%"
               onChange={(event) => setForm((f) => ({ ...f, discount_label: event.target.value }))}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
           </Field>
 
@@ -219,7 +219,7 @@ export function BannersAdmin() {
                 value={form.cta_label ?? ''}
                 placeholder="ex. Voir le fer à béton"
                 onChange={(event) => setForm((f) => ({ ...f, cta_label: event.target.value }))}
-                className="rounded-md border border-border px-3 py-2"
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
             </Field>
 
@@ -228,7 +228,7 @@ export function BannersAdmin() {
                 value={form.cta_link ?? ''}
                 placeholder="ex. /categories/fer-acier"
                 onChange={(event) => setForm((f) => ({ ...f, cta_link: event.target.value }))}
-                className="rounded-md border border-border px-3 py-2"
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
             </Field>
           </div>
@@ -240,7 +240,7 @@ export function BannersAdmin() {
                 value={form.sort_order ?? 0}
                 placeholder="ex. 0"
                 onChange={(event) => setForm((f) => ({ ...f, sort_order: Number(event.target.value) }))}
-                className="rounded-md border border-border px-3 py-2"
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
             </Field>
 

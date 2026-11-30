@@ -21,7 +21,7 @@ export function ActionIcon({ icon, label, tone = 'neutral', className, ...rest }
       aria-label={label}
       title={label}
       className={clsx(
-        'inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors disabled:cursor-not-allowed disabled:opacity-40',
+        'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40',
         TONE_CLASSES[tone],
         className,
       )}
