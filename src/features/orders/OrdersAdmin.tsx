@@ -1,6 +1,7 @@
 'use client'
 
 import { SearchSelect } from '@/components/ui/SearchSelect'
+import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { DataTable, type Column, type Row } from '@/components/ui/DataTable'
 import { Modal } from '@/components/ui/Modal'
@@ -10,6 +11,7 @@ import { ORDER_STATUS_MAP, StatusBadge } from '@/components/ui/StatusBadge'
 import { formatFcfa } from '@/lib/currency'
 import { dateCell, moneyCell } from '@/lib/table/cells'
 import { ApiError } from '@/lib/apiClient'
+import { generateInvoice } from '@/features/invoices/api'
 import { fetchOrders, updateOrderStatus } from './api'
 import type { Order, OrderStatus } from './types'
 
@@ -43,6 +45,8 @@ export function OrdersAdmin() {
   const [statusDraft, setStatusDraft] = useState<OrderStatus>('pending')
   const [submitting, setSubmitting] = useState(false)
   const [modalError, setModalError] = useState<string | null>(null)
+  const [invoice, setInvoice] = useState<{ id: number; number: string } | null>(null)
+  const [invoicing, setInvoicing] = useState(false)
 
   const load = useCallback(async () => {
     try {
@@ -62,6 +66,29 @@ export function OrdersAdmin() {
     setSelected(order)
     setStatusDraft(order.status)
     setModalError(null)
+    setInvoice(null)
+  }
+
+  async function handleGenerateInvoice() {
+    if (!selected) {
+      return
+    }
+
+    setInvoicing(true)
+    setModalError(null)
+
+    try {
+      const response = await generateInvoice(selected.id)
+      setInvoice({ id: response.data.id, number: response.data.number })
+    } catch (error) {
+      if (error instanceof ApiError) {
+        setModalError(error.body.errors?.order?.[0] ?? error.body.message)
+      } else {
+        setModalError('Une erreur est survenue.')
+      }
+    } finally {
+      setInvoicing(false)
+    }
   }
 
   async function handleStatusChange() {
@@ -161,6 +188,18 @@ export function OrdersAdmin() {
               <Button variant="secondary" onClick={() => setSelected(null)}>
                 Fermer
               </Button>
+              {invoice ? (
+                <Link
+                  href={`/factures/${invoice.id}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-accent-500 px-5 py-2 text-sm font-semibold text-accent-600 transition-colors hover:bg-accent-soft"
+                >
+                  Voir la facture {invoice.number}
+                </Link>
+              ) : (
+                <Button variant="secondary" onClick={handleGenerateInvoice} disabled={invoicing || selected.status === 'cancelled'}>
+                  {invoicing ? 'Génération…' : 'Générer la facture'}
+                </Button>
+              )}
               <Button onClick={handleStatusChange} disabled={submitting || statusDraft === selected.status}>
                 {submitting ? 'Mise à jour…' : 'Mettre à jour le statut'}
               </Button>
