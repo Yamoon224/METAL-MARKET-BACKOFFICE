@@ -26,6 +26,7 @@ const PRODUCT: Product = {
   slug: 'fer-a-beton',
   description: null,
   image_path: null,
+  images: [],
   is_featured: false,
   is_active: true,
   category: CATEGORY,
@@ -58,6 +59,37 @@ describe('ProductsAdmin', () => {
     expect(screen.getByText(/page 1 \/ 2/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /suivant/i })).toBeEnabled()
     expect(screen.getByRole('button', { name: /précédent/i })).toBeDisabled()
+  })
+
+  it('asks for 12 products per page by default and shows the displayed range out of the total', async () => {
+    vi.mocked(api.fetchProducts).mockResolvedValue({ data: [PRODUCT], meta: { current_page: 1, last_page: 4, total: 37 } })
+    render(<ProductsAdmin />)
+
+    expect(await screen.findByText('Fer à béton')).toBeInTheDocument()
+    expect(api.fetchProducts).toHaveBeenCalledWith(1, 12)
+    expect(screen.getByText('1-12 / 37')).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Éléments par page' })).toHaveTextContent('12')
+  })
+
+  it('reloads from the first page when the page size changes', async () => {
+    vi.mocked(api.fetchProducts).mockResolvedValue({ data: [PRODUCT], meta: { current_page: 1, last_page: 4, total: 37 } })
+    const user = userEvent.setup()
+    render(<ProductsAdmin />)
+    await screen.findByText('Fer à béton')
+
+    await chooseOption(user, screen.getByRole('combobox', { name: 'Éléments par page' }), '24')
+
+    await waitFor(() => expect(api.fetchProducts).toHaveBeenLastCalledWith(1, 24))
+  })
+
+  it('shows the grid view with the same pager', async () => {
+    window.localStorage.setItem('mm-products-view', 'grid')
+    vi.mocked(api.fetchProducts).mockResolvedValue({ data: [PRODUCT], meta: { current_page: 1, last_page: 4, total: 37 } })
+    render(<ProductsAdmin />)
+
+    expect(await screen.findByRole('button', { name: 'Modifier Fer à béton' })).toBeInTheDocument()
+    expect(screen.getByText('1-12 / 37')).toBeInTheDocument()
+    window.localStorage.clear()
   })
 
   it('creates a product with two variant rows and the right payload shape', async () => {

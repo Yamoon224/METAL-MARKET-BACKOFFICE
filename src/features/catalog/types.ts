@@ -34,6 +34,8 @@ export interface Product {
   slug: string
   description: string | null
   image_path: string | null
+  /** Ordered gallery; the first image is the cover (`image_path`). */
+  images: string[]
   is_featured: boolean
   is_active: boolean
   category: Category
@@ -58,7 +60,7 @@ export interface ProductFormValues {
   name: string
   slug: string
   description: string
-  image_path: string
+  images: string[]
   is_featured: boolean
   is_active: boolean
   variants: VariantFormValues[]
