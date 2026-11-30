@@ -5,7 +5,18 @@ import userEvent from '@testing-library/user-event'
 import { ApiError } from '@/lib/apiClient'
 import { OrdersAdmin } from './OrdersAdmin'
 import * as api from './api'
+import * as invoicesApi from '@/features/invoices/api'
 import type { Order } from './types'
+
+vi.mock('next/link', () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}))
+
+vi.mock('@/features/invoices/api', () => ({ generateInvoice: vi.fn() }))
 
 vi.mock('./api', () => ({
   fetchOrders: vi.fn(),
@@ -46,6 +57,7 @@ describe('OrdersAdmin', () => {
   beforeEach(() => {
     vi.mocked(api.fetchOrders).mockReset()
     vi.mocked(api.updateOrderStatus).mockReset()
+    vi.mocked(invoicesApi.generateInvoice).mockReset()
   })
 
   it('loads and renders orders with a status badge', async () => {
@@ -116,5 +128,48 @@ describe('OrdersAdmin', () => {
 
     expect(await screen.findByText('Transition impossible.')).toBeInTheDocument()
     expect(api.updateOrderStatus).toHaveBeenCalledWith(1, 'confirmed')
+  })
+
+  it('generates the invoice of an order and links to it', async () => {
+    vi.mocked(api.fetchOrders).mockResolvedValueOnce({ data: [makeOrder()], meta: { current_page: 1, last_page: 1, total: 1 } })
+    vi.mocked(invoicesApi.generateInvoice).mockResolvedValueOnce({
+      data: { id: 7, number: 'FA-2026-0007', issued_on: '2026-11-30', order: makeOrder() },
+      seller: { name: 'Metal Market', phone: null, address: null },
+    })
+    const user = userEvent.setup()
+    render(<OrdersAdmin />)
+
+    await screen.findByText('CMD-ABC123')
+    await user.click(screen.getByRole('button', { name: /voir la commande/i }))
+    await user.click(screen.getByRole('button', { name: 'Générer la facture' }))
+
+    expect(invoicesApi.generateInvoice).toHaveBeenCalledWith(1)
+    expect(await screen.findByRole('link', { name: 'Voir la facture FA-2026-0007' })).toHaveAttribute('href', '/factures/7')
+  })
+
+  it('does not offer to invoice a cancelled order', async () => {
+    vi.mocked(api.fetchOrders).mockResolvedValueOnce({ data: [makeOrder({ status: 'cancelled' })], meta: { current_page: 1, last_page: 1, total: 1 } })
+    const user = userEvent.setup()
+    render(<OrdersAdmin />)
+
+    await screen.findByText('CMD-ABC123')
+    await user.click(screen.getByRole('button', { name: /voir la commande/i }))
+
+    expect(screen.getByRole('button', { name: 'Générer la facture' })).toBeDisabled()
+  })
+
+  it('shows the API message when the invoice cannot be generated', async () => {
+    vi.mocked(api.fetchOrders).mockResolvedValueOnce({ data: [makeOrder()], meta: { current_page: 1, last_page: 1, total: 1 } })
+    vi.mocked(invoicesApi.generateInvoice).mockRejectedValueOnce(
+      new ApiError(422, { message: 'Invalide', errors: { order: ['Une commande annulée ne peut pas être facturée.'] } }),
+    )
+    const user = userEvent.setup()
+    render(<OrdersAdmin />)
+
+    await screen.findByText('CMD-ABC123')
+    await user.click(screen.getByRole('button', { name: /voir la commande/i }))
+    await user.click(screen.getByRole('button', { name: 'Générer la facture' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Une commande annulée ne peut pas être facturée.')
   })
 })

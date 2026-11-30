@@ -143,7 +143,7 @@ export function AppearanceDrawer({ open, onClose, collapsed, onCollapsedChange }
   )
 
   return (
-    <div className={`fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`}>
+    <div className={`fixed inset-0 z-50 print:hidden ${open ? '' : 'pointer-events-none'}`}>
       <div
         onClick={onClose}
         aria-hidden

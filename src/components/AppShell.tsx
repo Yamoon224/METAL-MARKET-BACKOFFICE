@@ -12,7 +12,7 @@ import { UserMenu } from './UserMenu'
 
 function navIconName(href: string): IconName {
   const name = href.replace('/', '')
-  const known: IconName[] = ['dashboard', 'produits', 'categories', 'ventes-flash', 'bannieres', 'commandes', 'devis', 'parametres', 'equipe']
+  const known: IconName[] = ['dashboard', 'produits', 'categories', 'ventes-flash', 'bannieres', 'commandes', 'devis', 'factures', 'parametres', 'equipe']
 
   return (known as string[]).includes(name) ? (name as IconName) : 'dashboard'
 }
@@ -97,7 +97,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {mobileOpen && <div className="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-sm lg:hidden" onClick={closeMobile} aria-hidden />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-sb-border bg-sb-bg text-sb-fg shadow-xl transition-[transform,width] duration-200 lg:translate-x-0 lg:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col print:hidden border-r border-sb-border bg-sb-bg text-sb-fg shadow-xl transition-[transform,width] duration-200 lg:translate-x-0 lg:shadow-none ${
           collapsed ? 'lg:w-[4.5rem]' : 'lg:w-64'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
@@ -159,10 +159,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div
-        className="flex min-h-screen flex-col transition-[padding] duration-200 lg:pl-[var(--sidebar-w)]"
+        className="flex min-h-screen flex-col transition-[padding] duration-200 lg:pl-[var(--sidebar-w)] print:pl-0!"
         style={{ '--sidebar-w': collapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH } as CSSProperties}
       >
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-1.5 border-b border-tb-border bg-tb-bg/90 px-3 text-tb-fg backdrop-blur sm:px-4">
+        <header className="sticky top-0 z-20 flex print:hidden h-16 items-center gap-1.5 border-b border-tb-border bg-tb-bg/90 px-3 text-tb-fg backdrop-blur sm:px-4">
           <button type="button" onClick={() => setMobileOpen(true)} aria-label="Afficher le menu" className={`${BAR_BUTTON} lg:hidden`}>
             <Icon name="menu" />
           </button>
@@ -212,7 +212,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 print:p-0">{children}</main>
       </div>
 
       <AppearanceDrawer open={settingsOpen} onClose={closeSettings} collapsed={collapsed} onCollapsedChange={setCollapsed} />

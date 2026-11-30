@@ -25,6 +25,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/bannieres', label: 'Bannières', group: 'promotions' },
   { href: '/commandes', label: 'Commandes', group: 'ventes' },
   { href: '/devis', label: 'Devis', group: 'ventes' },
+  { href: '/factures', label: 'Factures', group: 'ventes' },
   { href: '/parametres', label: 'Paramètres', group: 'administration' },
   { href: '/equipe', label: 'Équipe', group: 'administration', adminOnly: true },
 ]
