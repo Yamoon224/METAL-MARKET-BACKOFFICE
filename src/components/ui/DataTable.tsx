@@ -126,15 +126,15 @@ export function DataTable({
       )}
 
       <div className="overflow-x-auto rounded-xl border border-border bg-background shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-border bg-surface text-xs uppercase tracking-wide text-brand-700">
+        <table className="w-full text-left text-[13px]">
+          <thead className="bg-gradient-to-r from-accent-500 to-accent-600 text-xs uppercase tracking-wide text-white">
             <tr>
               {columns.map((column, index) => {
                 const active = sort?.column === index ? sort.direction : null
                 const align = column.align === 'right' ? 'text-right' : ''
 
                 return (
-                  <th key={index} scope="col" aria-sort={active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : undefined} className={`px-4 py-3 ${align}`}>
+                  <th key={index} scope="col" aria-sort={active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : undefined} className={`px-3 py-2 ${align}`}>
                     {column.actions ? (
                       <span className="sr-only">{column.header || 'Actions'}</span>
                     ) : (
@@ -144,10 +144,10 @@ export function DataTable({
                           setSort(nextSort(sort, index))
                           setPage(1)
                         }}
-                        className={`inline-flex items-center gap-1 font-semibold uppercase ${active ? 'text-brand-900' : ''}`}
+                        className={`inline-flex items-center gap-1 font-semibold uppercase ${active ? 'text-white' : 'text-white/90'}`}
                       >
                         {column.header}
-                        <span aria-hidden className={active ? 'text-accent-500' : 'text-brand-700/40'}>
+                        <span aria-hidden className={active ? 'text-white' : 'text-white/50'}>
                           {active === 'asc' ? '▲' : active === 'desc' ? '▼' : '↕'}
                         </span>
                       </button>
@@ -157,25 +157,25 @@ export function DataTable({
               })}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-y divide-border/70">
             {loading ? (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-6 text-center text-brand-700" role="status">
+                <td colSpan={columns.length} className="px-3 py-6 text-center text-brand-700" role="status">
                   Chargement…
                 </td>
               </tr>
             ) : visible.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-6 text-center text-brand-700">
+                <td colSpan={columns.length} className="px-3 py-6 text-center text-brand-700">
                   {query ? 'Aucun résultat pour cette recherche.' : emptyMessage}
                 </td>
               </tr>
             ) : (
               visible.map((row) => (
                 <Fragment key={row.key}>
-                  <tr className={`hover:bg-accent-soft/60 ${row.className ?? ''}`}>
+                  <tr className={`even:bg-slate-50 hover:bg-accent-soft ${row.className ?? ''}`}>
                     {columns.map((column, index) => (
-                      <td key={index} className={`px-4 py-3 ${column.align === 'right' ? 'text-right' : ''}`}>
+                      <td key={index} className={`px-3 py-1.5 ${column.align === 'right' ? 'text-right' : ''}`}>
                         {nodeOf(row.cells[index])}
                       </td>
                     ))}

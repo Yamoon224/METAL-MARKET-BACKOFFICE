@@ -1,17 +1,57 @@
 'use client'
 
 import { SearchSelect } from '@/components/ui/SearchSelect'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react'
 import { ActionIcon } from '@/components/ui/ActionIcon'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { DataTable, type Row } from '@/components/ui/DataTable'
+import { Icon } from '@/components/ui/Icon'
 import { Modal } from '@/components/ui/Modal'
+import { formatFcfa } from '@/lib/currency'
 import { moneyCell } from '@/lib/table/cells'
 import { ApiError } from '@/lib/apiClient'
 import { ImageUploadField } from '@/features/media/ImageUploadField'
 import { createProduct, deleteProduct, fetchCategories, fetchProducts, updateProduct } from './api'
 import type { Category, Product, ProductFormValues, VariantFormValues } from './types'
+
+type ViewMode = 'list' | 'grid'
+
+const VIEW_KEY = 'mm-products-view'
+
+const VIEWS: { mode: ViewMode; label: string }[] = [
+  { mode: 'list', label: 'Vue liste' },
+  { mode: 'grid', label: 'Vue grille' },
+]
+
+const VIEW_EVENT = 'mm-products-view-change'
+
+function subscribeToView(callback: () => void) {
+  window.addEventListener('storage', callback)
+  window.addEventListener(VIEW_EVENT, callback)
+
+  return () => {
+    window.removeEventListener('storage', callback)
+    window.removeEventListener(VIEW_EVENT, callback)
+  }
+}
+
+function readView(): ViewMode {
+  try {
+    return window.localStorage.getItem(VIEW_KEY) === 'grid' ? 'grid' : 'list'
+  } catch {
+    return 'list'
+  }
+}
+
+function changeView(mode: ViewMode) {
+  try {
+    window.localStorage.setItem(VIEW_KEY, mode)
+  } catch {
+    // The choice just isn't remembered.
+  }
+  window.dispatchEvent(new Event(VIEW_EVENT))
+}
 
 const EMPTY_VARIANT: VariantFormValues = {
   label: '',
@@ -70,6 +110,9 @@ export function ProductsAdmin() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [gridQuery, setGridQuery] = useState('')
+
+  const view = useSyncExternalStore(subscribeToView, readView, () => 'list' as ViewMode)
 
   async function load(targetPage: number) {
     const response = await fetchProducts(targetPage)
@@ -168,6 +211,11 @@ export function ProductsAdmin() {
     await load(page)
   }
 
+  const needle = gridQuery.trim().toLowerCase()
+  const visibleProducts = needle
+    ? products.filter((product) => `${product.name} ${product.category.name}`.toLowerCase().includes(needle))
+    : products
+
   const rows: Row[] = products.map((product) => ({
     key: product.id,
     cells: [
@@ -213,21 +261,65 @@ export function ProductsAdmin() {
         <Button onClick={openCreate}>Nouveau produit</Button>
       </div>
 
-      <DataTable
-        loading={loading}
-        paginate={false}
-        emptyMessage="Aucun produit."
-        columns={[
-          { header: '', actions: true },
-          { header: 'Nom' },
-          { header: 'Catégorie' },
-          { header: 'Prix', type: 'number', align: 'right' },
-          { header: 'Promo' },
-          { header: 'Statut' },
-          { header: 'Actions', actions: true, align: 'right' },
-        ]}
-        rows={rows}
-      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div role="group" aria-label="Mode d'affichage" className="inline-flex rounded-full border border-accent-500 p-0.5">
+          {VIEWS.map((option) => (
+            <button
+              key={option.mode}
+              type="button"
+              aria-pressed={view === option.mode}
+              aria-label={option.label}
+              title={option.label}
+              onClick={() => changeView(option.mode)}
+              className={`grid h-8 w-10 place-items-center rounded-full transition-colors ${
+                view === option.mode ? 'bg-accent-500 text-white' : 'text-brand-700 hover:bg-accent-soft hover:text-accent-600'
+              }`}
+            >
+              <Icon name={option.mode} className="h-4 w-4" />
+            </button>
+          ))}
+        </div>
+
+        {view === 'grid' && (
+          <label className="relative flex w-full items-center text-sm sm:w-72">
+            <Icon name="search" className="pointer-events-none absolute left-4 h-4 w-4 text-brand-700" />
+            <span className="sr-only">Rechercher un produit</span>
+            <input
+              type="search"
+              value={gridQuery}
+              onChange={(event) => setGridQuery(event.target.value)}
+              placeholder="Rechercher…"
+              className="w-full rounded-full border border-accent-500 bg-background py-2 pl-10 pr-4 text-sm"
+            />
+          </label>
+        )}
+      </div>
+
+      {view === 'list' ? (
+        <DataTable
+          loading={loading}
+          paginate={false}
+          emptyMessage="Aucun produit."
+          columns={[
+            { header: '', actions: true },
+            { header: 'Nom' },
+            { header: 'Catégorie' },
+            { header: 'Prix', type: 'number', align: 'right' },
+            { header: 'Promo' },
+            { header: 'Statut' },
+            { header: 'Actions', actions: true, align: 'right' },
+          ]}
+          rows={rows}
+        />
+      ) : (
+        <ProductGrid
+          products={visibleProducts}
+          loading={loading}
+          searching={gridQuery.trim() !== ''}
+          onEdit={openEdit}
+          onDelete={handleDelete}
+        />
+      )}
 
       <nav aria-label="Pagination des produits" className="flex items-center justify-center gap-3 text-sm">
         <button
@@ -458,5 +550,93 @@ export function ProductsAdmin() {
         </form>
       </Modal>
     </div>
+  )
+}
+
+interface ProductGridProps {
+  products: Product[]
+  loading: boolean
+  searching: boolean
+  onEdit: (product: Product) => void
+  onDelete: (product: Product) => void
+}
+
+/** Card view of the catalogue: image, price, stock and quick actions. */
+function ProductGrid({ products, loading, searching, onEdit, onDelete }: ProductGridProps) {
+  if (loading) {
+    return (
+      <p role="status" className="rounded-xl border border-border bg-background px-4 py-10 text-center text-sm text-brand-700">
+        Chargement…
+      </p>
+    )
+  }
+
+  if (products.length === 0) {
+    return (
+      <p className="rounded-xl border border-border bg-background px-4 py-10 text-center text-sm text-brand-700">
+        {searching ? 'Aucun résultat pour cette recherche.' : 'Aucun produit.'}
+      </p>
+    )
+  }
+
+  return (
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      {products.map((product) => {
+        const stock = product.variants.reduce((total, variant) => total + variant.stock_quantity, 0)
+
+        return (
+          <li
+            key={product.id}
+            className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-shadow hover:shadow-md"
+          >
+            <div className="relative aspect-[4/3] bg-surface">
+              {product.image_path ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={product.image_path} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <div aria-hidden className="flex h-full w-full items-center justify-center text-4xl">
+                  📦
+                </div>
+              )}
+              <div className="absolute left-3 top-3 flex gap-1.5">
+                {product.has_discount && (
+                  <Badge tone="accent" className="bg-background">
+                    Promo
+                  </Badge>
+                )}
+                {!product.is_active && (
+                  <Badge tone="neutral" className="bg-background">
+                    Masqué
+                  </Badge>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-1 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent-600">{product.category.name}</p>
+              <p className="line-clamp-2 text-sm font-semibold text-brand-900">{product.name}</p>
+              <p className="mt-1 text-base font-bold text-brand-900">
+                {product.price_from !== null ? (
+                  <>
+                    <span className="text-xs font-normal text-brand-700">À partir de </span>
+                    {formatFcfa(product.price_from)}
+                  </>
+                ) : (
+                  '-'
+                )}
+              </p>
+              <p className="text-xs text-brand-700">
+                {product.variants.length} variante{product.variants.length > 1 ? 's' : ''} · {stock} en stock
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-1 border-t border-border bg-surface px-3 py-2">
+              <ActionIcon icon="pencil" label={`Modifier ${product.name}`} onClick={() => onEdit(product)} />
+              <ActionIcon icon="trash" label={`Supprimer ${product.name}`} tone="danger" onClick={() => onDelete(product)} />
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
