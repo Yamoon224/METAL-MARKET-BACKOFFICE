@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { chooseOption } from '@/test/selectOption'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -18,10 +19,10 @@ vi.mock('./api', async () => {
   }
 })
 
-const CATEGORY: Category = { id: 1, name: 'Fer & acier', slug: 'fer-acier', icon: null, sort_order: 0, is_active: true }
+const CATEGORY: Category = { id: uuid(1), name: 'Fer & acier', slug: 'fer-acier', icon: null, sort_order: 0, is_active: true }
 
 const PRODUCT: Product = {
-  id: 10,
+  id: uuid(10),
   name: 'Fer à béton',
   slug: 'fer-a-beton',
   description: null,
@@ -33,8 +34,8 @@ const PRODUCT: Product = {
   price_from: 5000,
   has_discount: false,
   variants: [
-    { id: 100, label: 'Ø12', sku: 'FB-12', unit: 'barre', price: 5000, compare_at_price: null, effective_price: 5000, discount_percent: null, stock_quantity: 10, is_active: true },
-    { id: 101, label: 'Ø14', sku: 'FB-14', unit: 'barre', price: 6000, compare_at_price: null, effective_price: 6000, discount_percent: null, stock_quantity: 5, is_active: true },
+    { id: uuid(100), label: 'Ø12', sku: 'FB-12', unit: 'barre', price: 5000, compare_at_price: null, effective_price: 5000, discount_percent: null, stock_quantity: 10, is_active: true },
+    { id: uuid(101), label: 'Ø14', sku: 'FB-14', unit: 'barre', price: 6000, compare_at_price: null, effective_price: 6000, discount_percent: null, stock_quantity: 5, is_active: true },
   ],
 }
 
@@ -124,7 +125,7 @@ describe('ProductsAdmin', () => {
     })
 
     const payload = vi.mocked(api.createProduct).mock.calls[0][0]
-    expect(payload.category_id).toBe(1)
+    expect(payload.category_id).toBe(uuid(1))
     expect(payload.name).toBe('Tôle bac acier')
     expect(payload.variants).toHaveLength(2)
     expect(payload.variants[0]).not.toHaveProperty('id')
@@ -158,8 +159,8 @@ describe('ProductsAdmin', () => {
     })
 
     const [id, payload] = vi.mocked(api.updateProduct).mock.calls[0]
-    expect(id).toBe(10)
+    expect(id).toBe(uuid(10))
     expect(payload.variants).toHaveLength(1)
-    expect(payload.variants[0]).toMatchObject({ id: 100, label: 'Ø12', price: 5500 })
+    expect(payload.variants[0]).toMatchObject({ id: uuid(100), label: 'Ø12', price: 5500 })
   })
 })

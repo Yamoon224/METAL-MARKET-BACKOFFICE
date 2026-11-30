@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -15,7 +16,7 @@ vi.mock('./api', () => ({
 }))
 
 const BANNER: Banner = {
-  id: 1,
+  id: uuid(1),
   title: 'Fer à béton',
   subtitle: 'Jusqu’à -15%',
   discount_label: '-15%',
@@ -48,7 +49,7 @@ describe('BannersAdmin', () => {
   })
 
   it('creates a banner with the typed values', async () => {
-    vi.mocked(api.createBanner).mockResolvedValue({ ...BANNER, id: 2, title: 'Nouvelle bannière' })
+    vi.mocked(api.createBanner).mockResolvedValue({ ...BANNER, id: uuid(2), title: 'Nouvelle bannière' })
     const user = userEvent.setup()
     renderWithClient()
 
@@ -90,7 +91,7 @@ describe('BannersAdmin', () => {
     await user.click(within(row).getByRole('button', { name: /supprimer/i }))
 
     await waitFor(() => {
-      expect(vi.mocked(api.deleteBanner).mock.calls[0]?.[0]).toBe(1)
+      expect(vi.mocked(api.deleteBanner).mock.calls[0]?.[0]).toBe(uuid(1))
     })
   })
 })

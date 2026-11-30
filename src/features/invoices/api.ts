@@ -5,11 +5,11 @@ export async function fetchInvoices(page = 1, perPage: number = DEFAULT_INVOICE_
   return adminApiFetch<PaginatedInvoices>(`/invoices?page=${page}&per_page=${perPage}`)
 }
 
-export async function fetchInvoice(id: number): Promise<InvoiceDetail> {
+export async function fetchInvoice(id: string): Promise<InvoiceDetail> {
   return adminApiFetch<InvoiceDetail>(`/invoices/${id}`)
 }
 
 /** Generates the invoice of an order; calling it again returns the existing one. */
-export async function generateInvoice(orderId: number): Promise<InvoiceDetail> {
+export async function generateInvoice(orderId: string): Promise<InvoiceDetail> {
   return adminApiFetch<InvoiceDetail>(`/orders/${orderId}/invoice`, { method: 'POST' })
 }

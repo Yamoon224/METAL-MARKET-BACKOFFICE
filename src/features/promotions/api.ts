@@ -11,12 +11,12 @@ export async function createBanner(payload: BannerPayload): Promise<Banner> {
   return data
 }
 
-export async function updateBanner(id: number, payload: Partial<BannerPayload>): Promise<Banner> {
+export async function updateBanner(id: string, payload: Partial<BannerPayload>): Promise<Banner> {
   const { data } = await adminApiFetch<{ data: Banner }>(`/banners/${id}`, { method: 'PUT', body: payload })
   return data
 }
 
-export async function deleteBanner(id: number): Promise<void> {
+export async function deleteBanner(id: string): Promise<void> {
   await adminApiFetch(`/banners/${id}`, { method: 'DELETE' })
 }
 
@@ -29,22 +29,22 @@ export async function createFlashSale(payload: FlashSalePayload): Promise<FlashS
   return data
 }
 
-export async function updateFlashSale(id: number, payload: Partial<FlashSalePayload>): Promise<FlashSale> {
+export async function updateFlashSale(id: string, payload: Partial<FlashSalePayload>): Promise<FlashSale> {
   const { data } = await adminApiFetch<{ data: FlashSale }>(`/flash-sales/${id}`, { method: 'PUT', body: payload })
   return data
 }
 
-export async function deleteFlashSale(id: number): Promise<void> {
+export async function deleteFlashSale(id: string): Promise<void> {
   await adminApiFetch(`/flash-sales/${id}`, { method: 'DELETE' })
 }
 
 interface AdminProductVariant {
-  id: number
+  id: string
   label: string
 }
 
 interface AdminProduct {
-  id: number
+  id: string
   name: string
   variants: AdminProductVariant[]
 }

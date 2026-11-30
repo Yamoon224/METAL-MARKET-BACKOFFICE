@@ -1,7 +1,7 @@
 export type StaffRole = 'admin' | 'manager'
 
 export interface StaffMember {
-  id: number
+  id: string
   name: string
   email: string
   roles: string[]

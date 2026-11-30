@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -26,7 +27,7 @@ describe('LoginForm', () => {
 
   it('submits the typed credentials and redirects to the dashboard on success', async () => {
     vi.mocked(api.login).mockResolvedValueOnce({
-      user: { id: 1, name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true },
+      user: { id: uuid(1), name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true },
     })
 
     const user = userEvent.setup()
@@ -67,7 +68,7 @@ describe('LoginForm', () => {
   it('redirects to an allowed same-origin "next" path on success', async () => {
     searchParams = new URLSearchParams({ next: '/produits' })
     vi.mocked(api.login).mockResolvedValueOnce({
-      user: { id: 1, name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true },
+      user: { id: uuid(1), name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true },
     })
 
     const user = userEvent.setup()
@@ -85,7 +86,7 @@ describe('LoginForm', () => {
   it('ignores a "next" path pointing to another origin and falls back to the dashboard', async () => {
     searchParams = new URLSearchParams({ next: '//evil.example.com/phish' })
     vi.mocked(api.login).mockResolvedValueOnce({
-      user: { id: 1, name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true },
+      user: { id: uuid(1), name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true },
     })
 
     const user = userEvent.setup()

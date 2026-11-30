@@ -104,11 +104,11 @@ export function InvoiceSheet({ invoice, seller }: { invoice: Invoice; seller: In
 /** Invoice page: toolbar (back, print / save as PDF) around the printable sheet. */
 export function InvoiceDocument() {
   const params = useParams<{ id: string }>()
-  const id = Number(params.id)
+  const id = params.id
   const { data, isLoading, isError } = useQuery({
     queryKey: ['invoice', id],
     queryFn: () => fetchInvoice(id),
-    enabled: Number.isInteger(id) && id > 0,
+    enabled: Boolean(id),
   })
 
   return (

@@ -4,7 +4,7 @@ import { ADMIN_TOKEN_COOKIE, ADMIN_TOKEN_COOKIE_MAX_AGE } from '@/lib/adminSessi
 
 interface LoginResponse {
   user: {
-    id: number
+    id: string
     name: string
     email: string
     roles: string[]

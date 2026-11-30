@@ -41,16 +41,16 @@ export function BannersAdmin() {
   const [form, setForm] = useState<BannerPayload>(EMPTY_FORM)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
   const [formError, setFormError] = useState<string | null>(null)
-  const [deletingId, setDeletingId] = useState<number | null>(null)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['admin-banners'] })
 
   const createMutation = useMutation({ mutationFn: (payload: BannerPayload) => createBanner(payload), onSuccess: invalidate })
   const updateMutation = useMutation({
-    mutationFn: (vars: { id: number; payload: Partial<BannerPayload> }) => updateBanner(vars.id, vars.payload),
+    mutationFn: (vars: { id: string; payload: Partial<BannerPayload> }) => updateBanner(vars.id, vars.payload),
     onSuccess: invalidate,
   })
-  const deleteMutation = useMutation({ mutationFn: (id: number) => deleteBanner(id), onSuccess: invalidate })
+  const deleteMutation = useMutation({ mutationFn: (id: string) => deleteBanner(id), onSuccess: invalidate })
 
   function openCreate() {
     setEditing(null)

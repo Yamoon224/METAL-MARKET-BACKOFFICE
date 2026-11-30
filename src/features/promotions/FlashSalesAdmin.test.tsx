@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { chooseOption } from '@/test/selectOption'
 import { render, screen, waitFor, within } from '@testing-library/react'
@@ -17,17 +18,17 @@ vi.mock('./api', () => ({
 }))
 
 const VARIANTS: VariantOption[] = [
-  { id: 10, label: 'Ø12 - barre 12 m', productName: 'Fer à béton' },
-  { id: 11, label: 'Ø14 - barre 12 m', productName: 'Fer à béton' },
+  { id: uuid(10), label: 'Ø12 - barre 12 m', productName: 'Fer à béton' },
+  { id: uuid(11), label: 'Ø14 - barre 12 m', productName: 'Fer à béton' },
 ]
 
 const FLASH_SALE: FlashSale = {
-  id: 1,
+  id: uuid(1),
   name: 'Vente de Noël',
   starts_at: '2026-12-01T00:00:00.000000Z',
   ends_at: '2026-12-10T00:00:00.000000Z',
   is_active: true,
-  items: [{ id: 100, product_variant_id: 10, sale_price: 9000, variant_label: 'Ø12 - barre 12 m' }],
+  items: [{ id: uuid(100), product_variant_id: uuid(10), sale_price: 9000, variant_label: 'Ø12 - barre 12 m' }],
 }
 
 function paginated(data: FlashSale[]) {
@@ -57,7 +58,7 @@ describe('FlashSalesAdmin', () => {
   })
 
   it('creates a flash sale with two items', async () => {
-    vi.mocked(api.createFlashSale).mockResolvedValue({ ...FLASH_SALE, id: 2 })
+    vi.mocked(api.createFlashSale).mockResolvedValue({ ...FLASH_SALE, id: uuid(2) })
     const user = userEvent.setup()
     renderWithClient()
 
@@ -91,8 +92,8 @@ describe('FlashSalesAdmin', () => {
         ends_at: expectedEnd,
         is_active: true,
         items: [
-          { product_variant_id: 10, sale_price: 8000 },
-          { product_variant_id: 11, sale_price: 9500 },
+          { product_variant_id: uuid(10), sale_price: 8000 },
+          { product_variant_id: uuid(11), sale_price: 9500 },
         ],
       })
     })
@@ -116,11 +117,11 @@ describe('FlashSalesAdmin', () => {
 
     await waitFor(() => {
       expect(api.updateFlashSale).toHaveBeenCalledWith(
-        1,
+        uuid(1),
         expect.objectContaining({
           items: [
-            { id: 100, product_variant_id: 10, sale_price: 9000 },
-            { product_variant_id: 11, sale_price: 7000 },
+            { id: uuid(100), product_variant_id: uuid(10), sale_price: 9000 },
+            { product_variant_id: uuid(11), sale_price: 7000 },
           ],
         }),
       )

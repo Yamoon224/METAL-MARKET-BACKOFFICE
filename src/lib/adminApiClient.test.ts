@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { adminApiFetch } from '@/lib/adminApiClient'
 import { ApiError } from '@/lib/apiClient'
@@ -11,7 +12,7 @@ describe('adminApiFetch', () => {
     const fetchMock = vi.fn().mockResolvedValue({
       status: 200,
       ok: true,
-      json: async () => ({ data: [{ id: 1 }] }),
+      json: async () => ({ data: [{ id: uuid(1) }] }),
     })
     vi.stubGlobal('fetch', fetchMock)
 
@@ -21,7 +22,7 @@ describe('adminApiFetch', () => {
       '/api/admin/products',
       expect.objectContaining({ method: 'GET' }),
     )
-    expect(result).toEqual({ data: [{ id: 1 }] })
+    expect(result).toEqual({ data: [{ id: uuid(1) }] })
   })
 
   it('returns undefined for a 204 response', async () => {

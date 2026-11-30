@@ -1,5 +1,5 @@
 export interface Banner {
-  id: number
+  id: string
   title: string
   subtitle: string | null
   discount_label: string | null
@@ -22,8 +22,8 @@ export interface BannerPayload {
 }
 
 export interface FlashSaleItem {
-  id?: number
-  product_variant_id: number
+  id?: string
+  product_variant_id: string
   sale_price: number
   variant_label?: string
   unit?: string
@@ -35,7 +35,7 @@ export interface FlashSaleItem {
 }
 
 export interface FlashSale {
-  id: number
+  id: string
   name: string
   starts_at: string
   ends_at: string
@@ -58,7 +58,7 @@ export interface Paginated<T> {
 }
 
 export interface VariantOption {
-  id: number
+  id: string
   label: string
   productName: string
 }

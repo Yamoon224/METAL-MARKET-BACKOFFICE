@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -14,16 +15,16 @@ vi.mock('next/link', () => ({
   ),
 }))
 
-vi.mock('next/navigation', () => ({ useParams: () => ({ id: '7' }) }))
+vi.mock('next/navigation', () => ({ useParams: () => ({ id: '00000000-0000-4000-8000-000000000007' }) }))
 vi.mock('./api', () => ({ fetchInvoice: vi.fn() }))
 
 const DETAIL: InvoiceDetail = {
   data: {
-    id: 7,
+    id: uuid(7),
     number: 'FA-2026-0007',
     issued_on: '2026-11-30',
     order: {
-      id: 1,
+      id: uuid(1),
       reference: 'CMD-ABC123',
       customer_name: 'Awa Koné',
       customer_phone: '0700000000',
@@ -34,7 +35,7 @@ const DETAIL: InvoiceDetail = {
       payment_method: 'cash_on_delivery',
       subtotal: 10000,
       total: 10000,
-      items: [{ id: 1, product_variant_id: 1, product_name: 'Fer à béton', variant_label: 'Ø12', unit_price: 5000, quantity: 2, line_total: 10000 }],
+      items: [{ id: uuid(1), product_variant_id: uuid(1), product_name: 'Fer à béton', variant_label: 'Ø12', unit_price: 5000, quantity: 2, line_total: 10000 }],
       created_at: '2026-11-30T10:00:00Z',
     },
   },
@@ -53,7 +54,7 @@ describe('InvoiceDocument', () => {
 
     const sheet = await screen.findByRole('article', { name: 'Facture FA-2026-0007' })
 
-    expect(api.fetchInvoice).toHaveBeenCalledWith(7)
+    expect(api.fetchInvoice).toHaveBeenCalledWith(uuid(7))
     expect(sheet).toHaveTextContent('N° FA-2026-0007')
     expect(sheet).toHaveTextContent('Date : 30/11/2026')
     expect(sheet).toHaveTextContent('Commande : CMD-ABC123')
