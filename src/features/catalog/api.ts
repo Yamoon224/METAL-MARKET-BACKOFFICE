@@ -20,8 +20,12 @@ export async function deleteCategory(id: number): Promise<void> {
   await adminApiFetch(`/categories/${id}`, { method: 'DELETE' })
 }
 
-export async function fetchProducts(page = 1): Promise<Paginated<Product>> {
-  return adminApiFetch<Paginated<Product>>(`/products?page=${page}`)
+/** Page sizes offered in the admin list (4 per row x 3 rows = 12 by default). */
+export const PRODUCT_PAGE_SIZES = [12, 24, 48] as const
+export const DEFAULT_PRODUCT_PAGE_SIZE = 12
+
+export async function fetchProducts(page = 1, perPage: number = DEFAULT_PRODUCT_PAGE_SIZE): Promise<Paginated<Product>> {
+  return adminApiFetch<Paginated<Product>>(`/products?page=${page}&per_page=${perPage}`)
 }
 
 /** Shapes the admin product form into the body the backend's sync-variants endpoint expects. */
@@ -31,7 +35,7 @@ export function toProductPayload(values: ProductFormValues) {
     name: values.name,
     slug: values.slug.trim() === '' ? undefined : values.slug,
     description: values.description.trim() === '' ? null : values.description,
-    image_path: values.image_path.trim() === '' ? null : values.image_path,
+    images: values.images.map((url) => url.trim()).filter((url) => url !== ''),
     is_featured: values.is_featured,
     is_active: values.is_active,
     variants: values.variants.map((variant) => ({

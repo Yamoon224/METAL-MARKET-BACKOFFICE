@@ -8,11 +8,13 @@ import { Button } from '@/components/ui/Button'
 import { DataTable, type Row } from '@/components/ui/DataTable'
 import { Icon } from '@/components/ui/Icon'
 import { Modal } from '@/components/ui/Modal'
+import { Pager } from '@/components/ui/Pager'
 import { formatFcfa } from '@/lib/currency'
+import { pageWindow } from '@/lib/table/table'
 import { moneyCell } from '@/lib/table/cells'
 import { ApiError } from '@/lib/apiClient'
-import { ImageUploadField } from '@/features/media/ImageUploadField'
-import { createProduct, deleteProduct, fetchCategories, fetchProducts, updateProduct } from './api'
+import { MultiImageField } from '@/features/media/MultiImageField'
+import { createProduct, deleteProduct, DEFAULT_PRODUCT_PAGE_SIZE, fetchCategories, fetchProducts, PRODUCT_PAGE_SIZES, updateProduct } from './api'
 import type { Category, Product, ProductFormValues, VariantFormValues } from './types'
 
 type ViewMode = 'list' | 'grid'
@@ -69,7 +71,7 @@ function emptyForm(): ProductFormValues {
     name: '',
     slug: '',
     description: '',
-    image_path: '',
+    images: [],
     is_featured: false,
     is_active: true,
     variants: [{ ...EMPTY_VARIANT }],
@@ -82,7 +84,7 @@ function toFormValues(product: Product): ProductFormValues {
     name: product.name,
     slug: product.slug,
     description: product.description ?? '',
-    image_path: product.image_path ?? '',
+    images: product.images ?? (product.image_path ? [product.image_path] : []),
     is_featured: product.is_featured,
     is_active: product.is_active,
     variants: product.variants.map((variant) => ({
@@ -104,6 +106,8 @@ export function ProductsAdmin() {
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
   const [lastPage, setLastPage] = useState(1)
+  const [total, setTotal] = useState(0)
+  const [pageSize, setPageSize] = useState<number>(DEFAULT_PRODUCT_PAGE_SIZE)
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<Product | null>(null)
   const [form, setForm] = useState<ProductFormValues>(emptyForm())
@@ -115,27 +119,29 @@ export function ProductsAdmin() {
   const view = useSyncExternalStore(subscribeToView, readView, () => 'list' as ViewMode)
 
   async function load(targetPage: number) {
-    const response = await fetchProducts(targetPage)
+    const response = await fetchProducts(targetPage, pageSize)
     setProducts(response.data)
     setLastPage(response.meta.last_page)
+    setTotal(response.meta.total)
     setLoading(false)
   }
 
   useEffect(() => {
     let cancelled = false
-    void fetchProducts(page).then((response) => {
+    void fetchProducts(page, pageSize).then((response) => {
       if (cancelled) {
         return
       }
       setProducts(response.data)
       setLastPage(response.meta.last_page)
+      setTotal(response.meta.total)
       setLoading(false)
     })
 
     return () => {
       cancelled = true
     }
-  }, [page])
+  }, [page, pageSize])
 
   useEffect(() => {
     void fetchCategories().then(setCategories)
@@ -321,27 +327,14 @@ export function ProductsAdmin() {
         />
       )}
 
-      <nav aria-label="Pagination des produits" className="flex items-center justify-center gap-3 text-sm">
-        <button
-          type="button"
-          disabled={page <= 1}
-          onClick={() => setPage((p) => p - 1)}
-          className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Précédent
-        </button>
-        <span className="text-brand-700">
-          Page {page} / {lastPage}
-        </span>
-        <button
-          type="button"
-          disabled={page >= lastPage}
-          onClick={() => setPage((p) => p + 1)}
-          className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Suivant
-        </button>
-      </nav>
+      <Pager
+        total={total}
+        size={pageSize}
+        sizes={PRODUCT_PAGE_SIZES}
+        window={{ ...pageWindow(total, pageSize, page), page, pages: lastPage }}
+        onSize={(size) => setPageSize(size === 'all' ? DEFAULT_PRODUCT_PAGE_SIZE : size)}
+        onPage={setPage}
+      />
 
       <Modal
         open={modalOpen}
@@ -417,17 +410,18 @@ export function ProductsAdmin() {
                 className="rounded-full border border-accent-500 px-4 py-2"
               />
             </div>
+          </div>
 
-            <div className="flex flex-col gap-1">
-              <label htmlFor="product-image" className="text-sm font-medium">
-                Image
-              </label>
-              <ImageUploadField
-                id="product-image"
-                value={form.image_path}
-                onChange={(url) => setForm({ ...form, image_path: url })}
-              />
-            </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="product-image" className="text-sm font-medium">
+              Images
+            </label>
+            <MultiImageField id="product-image" value={form.images} onChange={(images) => setForm({ ...form, images })} />
+            {fieldErrors.images?.map((message) => (
+              <p key={message} className="text-sm text-red-700">
+                {message}
+              </p>
+            ))}
           </div>
 
           <div className="flex flex-col gap-1">
@@ -580,7 +574,7 @@ function ProductGrid({ products, loading, searching, onEdit, onDelete }: Product
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {products.map((product) => {
         const stock = product.variants.reduce((total, variant) => total + variant.stock_quantity, 0)
 
@@ -597,6 +591,11 @@ function ProductGrid({ products, loading, searching, onEdit, onDelete }: Product
                 <div aria-hidden className="flex h-full w-full items-center justify-center text-4xl">
                   📦
                 </div>
+              )}
+              {product.images.length > 1 && (
+                <Badge tone="neutral" className="absolute bottom-3 right-3 bg-background">
+                  {product.images.length} photos
+                </Badge>
               )}
               <div className="absolute left-3 top-3 flex gap-1.5">
                 {product.has_discount && (
