@@ -1,7 +1,7 @@
 import type { Order, PaginationMeta } from '@/features/orders/types'
 
 export interface Invoice {
-  id: number
+  id: string
   /** Sequential per year: FA-2026-0001. */
   number: string
   /** YYYY-MM-DD */

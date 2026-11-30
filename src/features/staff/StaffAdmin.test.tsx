@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { chooseOption } from '@/test/selectOption'
 import { render, screen, waitFor, within } from '@testing-library/react'
@@ -20,13 +21,13 @@ vi.mock('@/features/auth/useSession', () => ({
 }))
 
 const MEMBERS: StaffMember[] = [
-  { id: 1, name: 'Awa Admin', email: 'awa@metalmarket.ci', roles: ['admin'], is_active: true },
-  { id: 2, name: 'Koffi Gérant', email: 'koffi@metalmarket.ci', roles: ['manager'], is_active: false },
+  { id: uuid(1), name: 'Awa Admin', email: 'awa@metalmarket.ci', roles: ['admin'], is_active: true },
+  { id: uuid(2), name: 'Koffi Gérant', email: 'koffi@metalmarket.ci', roles: ['manager'], is_active: false },
 ]
 
 function mockSession(roles: string[] | null, loading = false) {
   vi.mocked(sessionHook.useSession).mockReturnValue({
-    data: roles ? { user: { id: 1, name: 'Awa Admin', email: 'awa@metalmarket.ci', roles, is_active: true } } : null,
+    data: roles ? { user: { id: uuid(1), name: 'Awa Admin', email: 'awa@metalmarket.ci', roles, is_active: true } } : null,
     isLoading: loading,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } as any)
@@ -101,7 +102,7 @@ describe('StaffAdmin', () => {
     await user.click(screen.getByRole('button', { name: 'Enregistrer' }))
 
     await waitFor(() =>
-      expect(api.updateStaffMember).toHaveBeenCalledWith(2, {
+      expect(api.updateStaffMember).toHaveBeenCalledWith(uuid(2), {
         name: 'Koffi Y.',
         email: 'koffi@metalmarket.ci',
         role: 'manager',
@@ -120,7 +121,7 @@ describe('StaffAdmin', () => {
     await user.click(screen.getByRole('button', { name: 'Enregistrer' }))
 
     await waitFor(() =>
-      expect(api.updateStaffMember).toHaveBeenCalledWith(2, expect.objectContaining({ password: 'nouveau-mdp-1' })),
+      expect(api.updateStaffMember).toHaveBeenCalledWith(uuid(2), expect.objectContaining({ password: 'nouveau-mdp-1' })),
     )
   })
 
@@ -164,7 +165,7 @@ describe('StaffAdmin', () => {
 
     await user.click(within(row).getByRole('button', { name: 'Supprimer' }))
 
-    await waitFor(() => expect(api.deleteStaffMember).toHaveBeenCalledWith(2))
+    await waitFor(() => expect(api.deleteStaffMember).toHaveBeenCalledWith(uuid(2)))
     await waitFor(() => expect(api.fetchStaff).toHaveBeenCalledTimes(2))
   })
 

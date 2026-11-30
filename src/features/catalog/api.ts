@@ -11,12 +11,12 @@ export async function createCategory(payload: CategoryPayload): Promise<Category
   return data
 }
 
-export async function updateCategory(id: number, payload: CategoryPayload): Promise<Category> {
+export async function updateCategory(id: string, payload: CategoryPayload): Promise<Category> {
   const { data } = await adminApiFetch<{ data: Category }>(`/categories/${id}`, { method: 'PUT', body: payload })
   return data
 }
 
-export async function deleteCategory(id: number): Promise<void> {
+export async function deleteCategory(id: string): Promise<void> {
   await adminApiFetch(`/categories/${id}`, { method: 'DELETE' })
 }
 
@@ -56,11 +56,11 @@ export async function createProduct(values: ProductFormValues): Promise<Product>
   return data
 }
 
-export async function updateProduct(id: number, values: ProductFormValues): Promise<Product> {
+export async function updateProduct(id: string, values: ProductFormValues): Promise<Product> {
   const { data } = await adminApiFetch<{ data: Product }>(`/products/${id}`, { method: 'PUT', body: toProductPayload(values) })
   return data
 }
 
-export async function deleteProduct(id: number): Promise<void> {
+export async function deleteProduct(id: string): Promise<void> {
   await adminApiFetch(`/products/${id}`, { method: 'DELETE' })
 }

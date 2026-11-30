@@ -4,7 +4,7 @@ import { ADMIN_TOKEN_COOKIE } from '@/lib/adminSession'
 
 interface MeResponse {
   data: {
-    id: number
+    id: string
     name: string
     email: string
     roles: string[]

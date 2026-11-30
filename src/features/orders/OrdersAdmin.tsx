@@ -45,7 +45,7 @@ export function OrdersAdmin() {
   const [statusDraft, setStatusDraft] = useState<OrderStatus>('pending')
   const [submitting, setSubmitting] = useState(false)
   const [modalError, setModalError] = useState<string | null>(null)
-  const [invoice, setInvoice] = useState<{ id: number; number: string } | null>(null)
+  const [invoice, setInvoice] = useState<{ id: string; number: string } | null>(null)
   const [invoicing, setInvoicing] = useState(false)
 
   const load = useCallback(async () => {

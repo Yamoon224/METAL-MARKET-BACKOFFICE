@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { InvoicesAdmin } from './InvoicesAdmin'
@@ -15,7 +16,7 @@ vi.mock('next/link', () => ({
 vi.mock('./api', () => ({ fetchInvoices: vi.fn() }))
 
 const INVOICE = {
-  id: 7,
+  id: uuid(7),
   number: 'FA-2026-0007',
   issued_on: '2026-11-30',
   order: { reference: 'CMD-ABC123', customer_name: 'Awa Koné', total: 10000 },
@@ -33,7 +34,7 @@ describe('InvoicesAdmin', () => {
     expect(await screen.findByText('FA-2026-0007')).toBeInTheDocument()
     expect(screen.getByText('30/11/2026')).toBeInTheDocument()
     expect(screen.getByText('Awa Koné')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Voir la facture FA-2026-0007' })).toHaveAttribute('href', '/factures/7')
+    expect(screen.getByRole('link', { name: 'Voir la facture FA-2026-0007' })).toHaveAttribute('href', `/factures/${uuid(7)}`)
     expect(screen.getByText('1-1 / 1')).toBeInTheDocument()
     expect(api.fetchInvoices).toHaveBeenCalledWith(1, 20)
   })

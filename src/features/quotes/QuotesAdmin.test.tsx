@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { chooseOption } from '@/test/selectOption'
 import { render, screen, waitFor, within } from '@testing-library/react'
@@ -15,7 +16,7 @@ vi.mock('./api', () => ({
 
 function makeQuote(overrides: Partial<QuoteRequest> = {}): QuoteRequest {
   return {
-    id: 1,
+    id: uuid(1),
     reference: 'DEV-XYZ789',
     customer_name: 'Mamadou Traoré',
     customer_phone: '0707000000',
@@ -98,6 +99,6 @@ describe('QuotesAdmin', () => {
     await user.click(screen.getByRole('button', { name: /mettre à jour le statut/i }))
 
     expect(await screen.findByText('Statut invalide.')).toBeInTheDocument()
-    expect(api.updateQuoteStatus).toHaveBeenCalledWith(1, 'contacted')
+    expect(api.updateQuoteStatus).toHaveBeenCalledWith(uuid(1), 'contacted')
   })
 })

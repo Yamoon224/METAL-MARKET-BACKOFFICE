@@ -1,7 +1,7 @@
 import { ApiError, type ApiErrorBody } from '@/lib/apiClient'
 
 export interface AdminUser {
-  id: number
+  id: string
   name: string
   email: string
   roles: string[]

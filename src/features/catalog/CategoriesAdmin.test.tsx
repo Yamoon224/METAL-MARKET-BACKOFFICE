@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -13,7 +14,7 @@ vi.mock('./api', () => ({
   deleteCategory: vi.fn(),
 }))
 
-const CATEGORY: Category = { id: 1, name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 1, is_active: true }
+const CATEGORY: Category = { id: uuid(1), name: 'Fer & acier', slug: 'fer-acier', icon: '🔩', sort_order: 1, is_active: true }
 
 describe('CategoriesAdmin', () => {
   beforeEach(() => {
@@ -32,7 +33,7 @@ describe('CategoriesAdmin', () => {
   })
 
   it('creates a category with the typed values', async () => {
-    vi.mocked(api.createCategory).mockResolvedValueOnce({ ...CATEGORY, id: 2, name: 'Tôles' })
+    vi.mocked(api.createCategory).mockResolvedValueOnce({ ...CATEGORY, id: uuid(2), name: 'Tôles' })
     const user = userEvent.setup()
     render(<CategoriesAdmin />)
 
@@ -76,7 +77,7 @@ describe('CategoriesAdmin', () => {
     await user.click(screen.getByRole('button', { name: /supprimer/i }))
 
     await waitFor(() => {
-      expect(api.deleteCategory).toHaveBeenCalledWith(1)
+      expect(api.deleteCategory).toHaveBeenCalledWith(uuid(1))
     })
   })
 })

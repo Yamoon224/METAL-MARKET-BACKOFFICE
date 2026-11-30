@@ -29,8 +29,8 @@ const COLUMNS: Column[] = [
 ]
 
 interface ItemRow {
-  id?: number
-  product_variant_id: number | ''
+  id?: string
+  product_variant_id: string | ''
   sale_price: number | ''
 }
 
@@ -79,16 +79,16 @@ export function FlashSalesAdmin() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
   const [formError, setFormError] = useState<string | null>(null)
-  const [deletingId, setDeletingId] = useState<number | null>(null)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['admin-flash-sales'] })
 
   const createMutation = useMutation({ mutationFn: (payload: FlashSalePayload) => createFlashSale(payload), onSuccess: invalidate })
   const updateMutation = useMutation({
-    mutationFn: (vars: { id: number; payload: Partial<FlashSalePayload> }) => updateFlashSale(vars.id, vars.payload),
+    mutationFn: (vars: { id: string; payload: Partial<FlashSalePayload> }) => updateFlashSale(vars.id, vars.payload),
     onSuccess: invalidate,
   })
-  const deleteMutation = useMutation({ mutationFn: (id: number) => deleteFlashSale(id), onSuccess: invalidate })
+  const deleteMutation = useMutation({ mutationFn: (id: string) => deleteFlashSale(id), onSuccess: invalidate })
 
   function openCreate() {
     setEditing(null)
@@ -133,7 +133,7 @@ export function FlashSalesAdmin() {
       .filter((item) => item.product_variant_id !== '' && item.sale_price !== '')
       .map((item) => ({
         ...(item.id ? { id: item.id } : {}),
-        product_variant_id: Number(item.product_variant_id),
+        product_variant_id: item.product_variant_id,
         sale_price: Number(item.sale_price),
       }))
 
@@ -336,10 +336,10 @@ export function FlashSalesAdmin() {
                       aria-label={`Variante ${index + 1}`}
                       placeholder="Choisir une variante…"
                       searchPlaceholder="Rechercher un produit…"
-                      value={item.product_variant_id ? String(item.product_variant_id) : ''}
-                      onChange={(value) => updateItemRow(index, { product_variant_id: Number(value) })}
+                      value={item.product_variant_id}
+                      onChange={(value) => updateItemRow(index, { product_variant_id: value })}
                       options={variantOptions.map((option) => ({
-                        value: String(option.id),
+                        value: option.id,
                         label: `${option.productName} - ${option.label}`,
                       }))}
                     />

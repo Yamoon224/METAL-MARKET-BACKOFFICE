@@ -11,7 +11,7 @@ export interface DateRange {
 export type DashboardRange = Period | DateRange
 
 export interface LowStockItem {
-  variant_id: number
+  variant_id: string
   product_name: string
   variant_label: string
   stock_quantity: number

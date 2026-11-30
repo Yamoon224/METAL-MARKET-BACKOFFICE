@@ -1,3 +1,4 @@
+import { uuid } from '@/test/uuid'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -26,7 +27,7 @@ describe('AppShell', () => {
     pushMock.mockClear()
     vi.mocked(authApi.logout).mockReset().mockResolvedValue(undefined)
     vi.mocked(sessionHook.useSession).mockReturnValue({
-      data: { user: { id: 1, name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true } },
+      data: { user: { id: uuid(1), name: 'Admin', email: 'admin@metalmarket.ci', roles: ['admin'], is_active: true } },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any)
   })
@@ -41,7 +42,7 @@ describe('AppShell', () => {
 
   it('hides admin-only nav items from managers', () => {
     vi.mocked(sessionHook.useSession).mockReturnValue({
-      data: { user: { id: 2, name: 'Gérant', email: 'manager@metalmarket.ci', roles: ['manager'], is_active: true } },
+      data: { user: { id: uuid(2), name: 'Gérant', email: 'manager@metalmarket.ci', roles: ['manager'], is_active: true } },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any)
 

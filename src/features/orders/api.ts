@@ -10,11 +10,11 @@ export async function fetchOrders(status: OrderStatus | 'all', page = 1): Promis
   return adminApiFetch<PaginatedOrders>(`/orders?${params.toString()}`)
 }
 
-export async function fetchOrder(id: number): Promise<{ data: Order }> {
+export async function fetchOrder(id: string): Promise<{ data: Order }> {
   return adminApiFetch<{ data: Order }>(`/orders/${id}`)
 }
 
-export async function updateOrderStatus(id: number, status: OrderStatus): Promise<{ data: Order }> {
+export async function updateOrderStatus(id: string, status: OrderStatus): Promise<{ data: Order }> {
   return adminApiFetch<{ data: Order }>(`/orders/${id}/status`, {
     method: 'PATCH',
     body: { status },

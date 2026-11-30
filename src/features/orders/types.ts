@@ -1,8 +1,8 @@
 export type OrderStatus = 'pending' | 'confirmed' | 'delivered' | 'cancelled'
 
 export interface OrderItem {
-  id: number
-  product_variant_id: number | null
+  id: string
+  product_variant_id: string | null
   product_name: string
   variant_label: string
   unit_price: number
@@ -11,7 +11,7 @@ export interface OrderItem {
 }
 
 export interface Order {
-  id: number
+  id: string
   reference: string
   customer_name: string
   customer_phone: string

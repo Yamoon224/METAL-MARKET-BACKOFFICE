@@ -368,9 +368,9 @@ export function ProductsAdmin() {
                 id="product-category"
                 required
                 placeholder="Choisir une catégorie…"
-                value={form.category_id ? String(form.category_id) : ''}
-                onChange={(value) => setForm({ ...form, category_id: Number(value) })}
-                options={categories.map((category) => ({ value: String(category.id), label: category.name }))}
+                value={form.category_id ?? ''}
+                onChange={(value) => setForm({ ...form, category_id: value })}
+                options={categories.map((category) => ({ value: category.id, label: category.name }))}
               />
               {fieldErrors.category_id?.map((message) => (
                 <p key={message} className="text-sm text-red-700">
