@@ -41,6 +41,8 @@ describe('PeriodFilter', () => {
     const user = userEvent.setup()
     render(<PeriodFilter value={30} onChange={onChange} />)
 
+    expect(screen.queryByLabelText('Du')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Personnalisé' }))
     await user.type(screen.getByLabelText('Du'), '2026-11-01')
     await user.type(screen.getByLabelText('Au'), '2026-11-15')
     await user.click(screen.getByRole('button', { name: /appliquer/i }))
@@ -53,6 +55,7 @@ describe('PeriodFilter', () => {
     const user = userEvent.setup()
     render(<PeriodFilter value={30} onChange={onChange} />)
 
+    await user.click(screen.getByRole('button', { name: 'Personnalisé' }))
     await user.click(screen.getByRole('button', { name: /appliquer/i }))
 
     expect(screen.getByRole('alert')).toHaveTextContent('Renseignez les deux dates.')
@@ -71,6 +74,7 @@ describe('PeriodFilter', () => {
     expect(onChange).toHaveBeenCalledWith(7)
 
     rerender(<PeriodFilter value={7} onChange={onChange} />)
+    expect(screen.queryByLabelText('Du')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: '7 jours' })).toHaveAttribute('aria-pressed', 'true')
   })
 })
