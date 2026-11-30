@@ -195,7 +195,7 @@ export function CategoriesAdmin() {
               required
               value={form.name}
               onChange={(event) => setForm({ ...form, name: event.target.value })}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
             {fieldErrors.name?.map((message) => (
               <p key={message} className="text-sm text-red-700">
@@ -213,7 +213,7 @@ export function CategoriesAdmin() {
               placeholder="généré automatiquement si vide"
               value={form.slug}
               onChange={(event) => setForm({ ...form, slug: event.target.value })}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
             {fieldErrors.slug?.map((message) => (
               <p key={message} className="text-sm text-red-700">
@@ -231,7 +231,7 @@ export function CategoriesAdmin() {
               placeholder="ex. 🏗️"
               value={form.icon}
               onChange={(event) => setForm({ ...form, icon: event.target.value })}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
           </div>
 
@@ -245,7 +245,7 @@ export function CategoriesAdmin() {
               inputMode="numeric"
               value={form.sort_order}
               onChange={(event) => setForm({ ...form, sort_order: event.target.value })}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
           </div>
 

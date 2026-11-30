@@ -9,7 +9,7 @@ import { ApiError } from '@/lib/apiClient'
 import { changePassword, updateProfile } from './api'
 import { useSession } from './useSession'
 
-const INPUT = 'w-full rounded-md border border-border px-3 py-2'
+const INPUT = 'w-full rounded-full border border-accent-500 px-4 py-2'
 
 function FieldErrors({ messages }: { messages?: string[] }) {
   return messages?.map((message) => (

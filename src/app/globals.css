@@ -93,7 +93,7 @@ body {
   }
 }
 
-/* Titles: an underline fading from the active colour to white. */
+/* Titles: an underline fading from the active colour to transparent. */
 main h1,
 main h2,
 main h3,
@@ -123,7 +123,7 @@ dialog h3::after,
   height: 2px;
   width: calc(100% + 1.5rem);
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 40%, white) 55%, #ffffff 100%);
+  background: linear-gradient(90deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 40%, transparent) 55%, transparent 100%);
 }
 
 main h1 {
@@ -161,4 +161,26 @@ input[type="radio"] {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Fields: pill-shaped with an accent border (textareas keep a softer radius). */
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([type="range"]),
+select {
+  border-radius: 9999px;
+}
+
+textarea {
+  border-radius: 1.25rem;
+  border-color: var(--accent);
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  padding: 0.25rem 0.9rem;
+  color: var(--accent-600);
+  font-weight: 600;
+  cursor: pointer;
 }

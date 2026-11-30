@@ -232,7 +232,7 @@ export function FlashSalesAdmin() {
             type="button"
             disabled={page <= 1}
             onClick={() => setPage((p) => p - 1)}
-            className="rounded-md border border-border px-3 py-1.5 disabled:opacity-40"
+            className="rounded-full border border-border px-3.5 py-1.5 disabled:opacity-40"
           >
             Précédent
           </button>
@@ -243,7 +243,7 @@ export function FlashSalesAdmin() {
             type="button"
             disabled={page >= meta.last_page}
             onClick={() => setPage((p) => p + 1)}
-            className="rounded-md border border-border px-3 py-1.5 disabled:opacity-40"
+            className="rounded-full border border-border px-3.5 py-1.5 disabled:opacity-40"
           >
             Suivant
           </button>
@@ -279,7 +279,7 @@ export function FlashSalesAdmin() {
               value={form.name}
               placeholder="ex. Ventes flash du week-end"
               onChange={(event) => setForm((f) => ({ ...f, name: event.target.value }))}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
           </Field>
 
@@ -290,7 +290,7 @@ export function FlashSalesAdmin() {
                 required
                 value={form.starts_at}
                 onChange={(event) => setForm((f) => ({ ...f, starts_at: event.target.value }))}
-                className="rounded-md border border-border px-3 py-2"
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
             </Field>
 
@@ -300,7 +300,7 @@ export function FlashSalesAdmin() {
                 required
                 value={form.ends_at}
                 onChange={(event) => setForm((f) => ({ ...f, ends_at: event.target.value }))}
-                className="rounded-md border border-border px-3 py-2"
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
             </Field>
           </div>
@@ -350,7 +350,7 @@ export function FlashSalesAdmin() {
                     placeholder="Prix promo"
                     value={item.sale_price}
                     onChange={(event) => updateItemRow(index, { sale_price: Number(event.target.value) })}
-                    className="w-32 rounded-md border border-border px-3 py-2"
+                    className="w-32 rounded-full border border-accent-500 px-4 py-2"
                   />
                   <ActionIcon icon="trash" label="Retirer" tone="danger" onClick={() => removeItemRow(index)} />
                 </div>

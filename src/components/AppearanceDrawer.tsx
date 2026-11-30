@@ -168,7 +168,7 @@ export function AppearanceDrawer({ open, onClose, collapsed, onCollapsedChange }
             type="button"
             onClick={onClose}
             aria-label="Fermer les réglages"
-            className="grid h-9 w-9 place-items-center rounded-lg text-brand-700 transition-colors hover:bg-surface hover:text-brand-900"
+            className="grid h-9 w-9 place-items-center rounded-full text-brand-700 transition-colors hover:bg-surface hover:text-brand-900"
           >
             <Icon name="x" />
           </button>
@@ -201,7 +201,7 @@ export function AppearanceDrawer({ open, onClose, collapsed, onCollapsedChange }
             type="button"
             onClick={reset}
             disabled={isDefault}
-            className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-brand-700 transition-colors hover:bg-surface hover:text-brand-900 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-brand-700 transition-colors hover:bg-surface hover:text-brand-900 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span aria-hidden>↺</span> Réinitialiser l&apos;apparence
           </button>

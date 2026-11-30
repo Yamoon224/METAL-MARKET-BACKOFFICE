@@ -70,7 +70,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'lg' }: M
               type="button"
               onClick={onClose}
               aria-label="Fermer"
-              className="grid h-9 w-9 place-items-center rounded-lg text-brand-700 transition-colors hover:bg-surface hover:text-brand-900"
+              className="grid h-9 w-9 place-items-center rounded-full text-brand-700 transition-colors hover:bg-surface hover:text-brand-900"
             >
               <Icon name="x" />
             </button>

@@ -109,7 +109,7 @@ export function DataTable({
       {searchable && (
         <div className="mb-3 flex items-center gap-2">
           <label className="relative flex w-full items-center text-sm sm:w-auto">
-            <Icon name="search" className="pointer-events-none absolute left-3 h-4 w-4 text-brand-700" />
+            <Icon name="search" className="pointer-events-none absolute left-4 h-4 w-4 text-brand-700" />
             <span className="sr-only">Rechercher dans le tableau</span>
             <input
               type="search"
@@ -119,7 +119,7 @@ export function DataTable({
                 setPage(1)
               }}
               placeholder="Rechercher…"
-              className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-sm outline-none transition-colors sm:w-72"
+              className="w-full rounded-full border border-accent-500 bg-background py-2 pl-10 pr-4 text-sm outline-none transition-colors sm:w-72"
             />
           </label>
         </div>

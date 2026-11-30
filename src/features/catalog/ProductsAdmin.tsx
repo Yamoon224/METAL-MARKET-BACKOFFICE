@@ -234,7 +234,7 @@ export function ProductsAdmin() {
           type="button"
           disabled={page <= 1}
           onClick={() => setPage((p) => p - 1)}
-          className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
         >
           Précédent
         </button>
@@ -245,7 +245,7 @@ export function ProductsAdmin() {
           type="button"
           disabled={page >= lastPage}
           onClick={() => setPage((p) => p + 1)}
-          className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-40"
         >
           Suivant
         </button>
@@ -304,7 +304,7 @@ export function ProductsAdmin() {
                 required
                 value={form.name}
                 onChange={(event) => setForm({ ...form, name: event.target.value })}
-                className="rounded-md border border-border px-3 py-2"
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
               {fieldErrors.name?.map((message) => (
                 <p key={message} className="text-sm text-red-700">
@@ -322,7 +322,7 @@ export function ProductsAdmin() {
                 placeholder="généré automatiquement si vide"
                 value={form.slug}
                 onChange={(event) => setForm({ ...form, slug: event.target.value })}
-                className="rounded-md border border-border px-3 py-2"
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
             </div>
 
@@ -348,7 +348,7 @@ export function ProductsAdmin() {
               rows={3}
               value={form.description}
               onChange={(event) => setForm({ ...form, description: event.target.value })}
-              className="rounded-md border border-border px-3 py-2"
+              className="rounded-full border border-accent-500 px-4 py-2"
             />
           </div>
 
@@ -387,7 +387,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.label}
                   onChange={(event) => updateVariantRow(index, { label: event.target.value })}
-                  className="rounded-md border border-border px-2 py-1.5 text-sm sm:col-span-2"
+                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm sm:col-span-2"
                 />
                 <input
                   aria-label={`SKU variante ${index + 1}`}
@@ -395,7 +395,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.sku}
                   onChange={(event) => updateVariantRow(index, { sku: event.target.value })}
-                  className="rounded-md border border-border px-2 py-1.5 text-sm"
+                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
                 />
                 <input
                   aria-label={`Unité variante ${index + 1}`}
@@ -403,7 +403,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.unit}
                   onChange={(event) => updateVariantRow(index, { unit: event.target.value })}
-                  className="rounded-md border border-border px-2 py-1.5 text-sm"
+                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
                 />
                 <input
                   aria-label={`Prix variante ${index + 1}`}
@@ -412,7 +412,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.price}
                   onChange={(event) => updateVariantRow(index, { price: Number(event.target.value) })}
-                  className="rounded-md border border-border px-2 py-1.5 text-sm"
+                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
                 />
                 <input
                   aria-label={`Stock variante ${index + 1}`}
@@ -420,7 +420,7 @@ export function ProductsAdmin() {
                   type="number"
                   value={variant.stock_quantity}
                   onChange={(event) => updateVariantRow(index, { stock_quantity: Number(event.target.value) })}
-                  className="rounded-md border border-border px-2 py-1.5 text-sm"
+                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
                 />
                 <input
                   aria-label={`Prix barré variante ${index + 1}`}
@@ -432,7 +432,7 @@ export function ProductsAdmin() {
                       compare_at_price: event.target.value === '' ? null : Number(event.target.value),
                     })
                   }
-                  className="rounded-md border border-border px-2 py-1.5 text-sm"
+                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
                 />
                 <label className="flex items-center gap-2 text-xs">
                   <input

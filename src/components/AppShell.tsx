@@ -65,7 +65,7 @@ function useSidebarCollapsed(): [boolean, (next: boolean) => void] {
   return [collapsed, setCollapsed]
 }
 
-const BAR_BUTTON = 'grid h-9 w-9 place-items-center rounded-lg text-tb-muted transition-colors hover:bg-tb-hover hover:text-tb-fg'
+const BAR_BUTTON = 'grid h-9 w-9 place-items-center rounded-full text-tb-muted transition-colors hover:bg-tb-hover hover:text-tb-fg'
 
 /** Authenticated layout shell: sectioned sidebar, top bar with shortcuts, appearance panel and the user menu. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -111,7 +111,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             type="button"
             onClick={closeMobile}
             aria-label="Fermer le menu"
-            className="grid h-8 w-8 place-items-center rounded-lg hover:bg-sb-hover lg:hidden"
+            className="grid h-8 w-8 place-items-center rounded-full hover:bg-sb-hover lg:hidden"
           >
             <Icon name="x" className="h-4 w-4" />
           </button>

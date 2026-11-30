@@ -77,7 +77,7 @@ export function UserMenu({ user, onLogout, placement, compact = false }: UserMen
         aria-haspopup="true"
         aria-expanded={open}
         aria-label={`Menu utilisateur ${name}`}
-        className={`flex items-center gap-2.5 rounded-xl text-sm transition-colors ${
+        className={`flex items-center gap-2.5 rounded-full text-sm transition-colors ${
           isSidebar ? 'w-full p-2 text-sb-fg hover:bg-sb-hover' : 'p-1.5 text-tb-fg hover:bg-tb-hover sm:pr-3'
         } ${compact ? 'justify-center' : ''}`}
       >
