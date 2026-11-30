@@ -19,9 +19,13 @@ export function toDateInput(date: Date): string {
 }
 
 /** Error message for a custom range, or null when it can be applied. */
-export function validateRange(from: string, to: string): string | null {
+export function validateRange(from: string, to: string, today?: string): string | null {
   if (!from || !to) {
     return 'Renseignez les deux dates.'
+  }
+
+  if (today && to > today) {
+    return 'La date de fin ne peut pas être dans le futur.'
   }
 
   if (from > to) {
@@ -41,7 +45,6 @@ export interface PeriodFilterProps {
 /** Preset periods (7 / 30 / 90 days) plus a custom "Du … Au …" date range. */
 export function PeriodFilter({ value, onChange }: PeriodFilterProps) {
   const custom = typeof value === 'object'
-  const today = toDateInput(new Date())
   const [from, setFrom] = useState(custom ? value.from : '')
   const [to, setTo] = useState(custom ? value.to : '')
   const [error, setError] = useState<string | null>(null)
@@ -53,7 +56,8 @@ export function PeriodFilter({ value, onChange }: PeriodFilterProps) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const message = validateRange(from, to)
+    // Read the clock on submit only: calling `new Date()` while rendering breaks static prerendering.
+    const message = validateRange(from, to, toDateInput(new Date()))
 
     setError(message)
     if (!message) {
@@ -68,11 +72,11 @@ export function PeriodFilter({ value, onChange }: PeriodFilterProps) {
         <form onSubmit={handleSubmit} noValidate aria-label="Période personnalisée" className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1 text-xs font-medium text-brand-700">
             Du
-            <input type="date" value={from} max={to || today} onChange={(event) => setFrom(event.target.value)} className={DATE_INPUT} />
+            <input type="date" value={from} max={to || undefined} onChange={(event) => setFrom(event.target.value)} className={DATE_INPUT} />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-brand-700">
             Au
-            <input type="date" value={to} min={from || undefined} max={today} onChange={(event) => setTo(event.target.value)} className={DATE_INPUT} />
+            <input type="date" value={to} min={from || undefined} onChange={(event) => setTo(event.target.value)} className={DATE_INPUT} />
           </label>
           <Button type="submit" className="h-[38px]">
             <Icon name="filter" className="h-4 w-4 text-accent-600" />

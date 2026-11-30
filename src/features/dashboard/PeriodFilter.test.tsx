@@ -14,6 +14,11 @@ describe('validateRange', () => {
     expect(validateRange('2026-11-01', '')).toMatch(/deux dates/)
   })
 
+  it('rejects an end date in the future when today is given', () => {
+    expect(validateRange('2026-11-01', '2026-12-01', '2026-11-30')).toMatch(/futur/)
+    expect(validateRange('2026-11-01', '2026-11-30', '2026-11-30')).toBeNull()
+  })
+
   it('rejects an end before the start', () => {
     expect(validateRange('2026-11-10', '2026-11-01')).toMatch(/précéder/)
   })
