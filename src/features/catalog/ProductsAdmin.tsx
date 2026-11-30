@@ -256,8 +256,18 @@ export function ProductsAdmin() {
         onClose={() => setModalOpen(false)}
         title={editing ? 'Modifier le produit' : 'Nouveau produit'}
         size="xl"
+        footer={
+          <>
+            <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
+              Annuler
+            </Button>
+            <Button type="submit" form="product-form" disabled={isSubmitting}>
+              {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
+            </Button>
+          </>
+        }
       >
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        <form id="product-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           {formError && (
             <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
               {formError}
@@ -444,15 +454,6 @@ export function ProductsAdmin() {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
-              Annuler
-            </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
-            </Button>
           </div>
         </form>
       </Modal>

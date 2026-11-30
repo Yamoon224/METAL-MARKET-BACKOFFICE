@@ -120,8 +120,8 @@ export function OrdersAdmin() {
             }}
             className={`rounded-full border px-3 py-1 text-sm ${
               statusFilter === filter.value
-                ? 'border-accent-500 bg-accent-500 text-white'
-                : 'border-border bg-background text-brand-700'
+                ? 'border-accent-500 bg-accent-soft font-semibold text-accent-600'
+                : 'border-border bg-background text-brand-700 hover:border-accent-400 hover:text-brand-900'
             }`}
           >
             {filter.label}

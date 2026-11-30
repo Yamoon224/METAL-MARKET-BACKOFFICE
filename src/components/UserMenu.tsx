@@ -78,7 +78,7 @@ export function UserMenu({ user, onLogout, placement, compact = false }: UserMen
         aria-expanded={open}
         aria-label={`Menu utilisateur ${name}`}
         className={`flex items-center gap-2.5 rounded-xl text-sm transition-colors ${
-          isSidebar ? 'w-full p-2 hover:bg-white/10' : 'p-1.5 hover:bg-surface sm:pr-3'
+          isSidebar ? 'w-full p-2 text-sb-fg hover:bg-sb-hover' : 'p-1.5 text-tb-fg hover:bg-tb-hover sm:pr-3'
         } ${compact ? 'justify-center' : ''}`}
       >
         <span
@@ -90,7 +90,7 @@ export function UserMenu({ user, onLogout, placement, compact = false }: UserMen
         {!compact && (
           <span className={`min-w-0 flex-1 text-left leading-tight ${isSidebar ? '' : 'hidden sm:block'}`}>
             <span className="block truncate font-medium">{name}</span>
-            {role && <span className={`block truncate text-xs ${isSidebar ? 'text-white/60' : 'text-brand-700'}`}>{role}</span>}
+            {role && <span className={`block truncate text-xs ${isSidebar ? 'text-sb-muted' : 'text-tb-muted'}`}>{role}</span>}
           </span>
         )}
         {!compact && (

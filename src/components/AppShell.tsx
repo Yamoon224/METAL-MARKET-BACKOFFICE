@@ -2,10 +2,11 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { logout } from '@/features/auth/api'
 import { useSession } from '@/features/auth/useSession'
-import { isActive, visibleNavItems } from '@/lib/navigation'
+import { isActive, visibleNavGroups } from '@/lib/navigation'
+import { AppearanceDrawer } from './AppearanceDrawer'
 import { Icon, type IconName } from './ui/Icon'
 import { UserMenu } from './UserMenu'
 
@@ -64,14 +65,15 @@ function useSidebarCollapsed(): [boolean, (next: boolean) => void] {
   return [collapsed, setCollapsed]
 }
 
-const BAR_BUTTON = 'grid h-9 w-9 place-items-center rounded-lg text-brand-700 transition-colors hover:bg-surface hover:text-brand-900'
+const BAR_BUTTON = 'grid h-9 w-9 place-items-center rounded-lg text-tb-muted transition-colors hover:bg-tb-hover hover:text-tb-fg'
 
-/** Authenticated layout shell: collapsible sidebar, top bar with shortcuts and the user menu. */
+/** Authenticated layout shell: sectioned sidebar, top bar with shortcuts, appearance panel and the user menu. */
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
   const { data } = useSession()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const [collapsed, setCollapsed] = useSidebarCollapsed()
 
   const user = data?.user
@@ -82,82 +84,72 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   const closeMobile = () => setMobileOpen(false)
+  const closeSettings = useCallback(() => setSettingsOpen(false), [])
   // The collapsed (icon-only) layout only exists on desktop; on mobile the drawer always shows labels.
   const labelClass = collapsed ? 'lg:hidden' : ''
 
   return (
     <div className="min-h-screen">
-      {mobileOpen && <div className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden" onClick={closeMobile} aria-hidden />}
+      {mobileOpen && <div className="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-sm lg:hidden" onClick={closeMobile} aria-hidden />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-gradient-to-b from-brand-900 to-brand-800 text-white shadow-xl transition-[transform,width] duration-200 lg:translate-x-0 lg:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-sb-border bg-sb-bg text-sb-fg shadow-xl transition-[transform,width] duration-200 lg:translate-x-0 lg:shadow-none ${
           collapsed ? 'lg:w-[4.5rem]' : 'lg:w-64'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-4">
-          <Link href="/dashboard" onClick={closeMobile} className="flex min-w-0 flex-col leading-tight">
-            <span className="text-base font-extrabold tracking-tight">
-              {collapsed ? (
-                <>
-                  <span className="lg:hidden">METAL MARKET</span>
-                  <span className="hidden lg:inline">
-                    M<span className="text-accent-500">M</span>
-                  </span>
-                </>
-              ) : (
-                'METAL MARKET'
-              )}
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-sb-border px-4">
+          <Link href="/dashboard" onClick={closeMobile} className="flex min-w-0 items-center gap-3 leading-tight">
+            <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-500 text-sm font-extrabold text-white shadow-sm">
+              MM
             </span>
-            <span className={`text-xs opacity-70 ${labelClass}`}>Back-office</span>
+            <span className={`flex min-w-0 flex-col ${labelClass}`}>
+              <span className="truncate text-base font-extrabold tracking-tight">METAL MARKET</span>
+              <span className="text-xs text-sb-muted">Back-office</span>
+            </span>
           </Link>
           <button
             type="button"
             onClick={closeMobile}
             aria-label="Fermer le menu"
-            className="grid h-8 w-8 place-items-center rounded-lg hover:bg-white/10 lg:hidden"
+            className="grid h-8 w-8 place-items-center rounded-lg hover:bg-sb-hover lg:hidden"
           >
             <Icon name="x" className="h-4 w-4" />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Navigation du back-office">
-          <ul className="flex flex-col gap-1">
-            {visibleNavItems(user?.roles).map((item) => {
-              const active = isActive(item.href, pathname)
+        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Navigation du back-office">
+          {visibleNavGroups(user?.roles).map((group, index) => (
+            <section key={group.id} aria-label={group.label} className={index > 0 ? 'mt-5' : ''}>
+              <p className={`mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-sb-muted ${labelClass}`}>{group.label}</p>
+              {collapsed && index > 0 && <div aria-hidden className="mx-3 mb-2 hidden border-t border-sb-border lg:block" />}
+              <ul className="flex flex-col gap-0.5">
+                {group.items.map((item) => {
+                  const active = isActive(item.href, pathname)
 
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={closeMobile}
-                    title={collapsed ? item.label : undefined}
-                    aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                      collapsed ? 'lg:justify-center lg:px-0' : ''
-                    } ${active ? 'bg-accent-500 font-semibold text-white shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}
-                  >
-                    <Icon name={navIconName(item.href)} />
-                    <span className={labelClass}>{item.label}</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={closeMobile}
+                        title={collapsed ? item.label : undefined}
+                        aria-current={active ? 'page' : undefined}
+                        className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                          collapsed ? 'lg:justify-center lg:px-0' : ''
+                        } ${active ? 'bg-sb-active font-semibold' : 'text-sb-fg/80 hover:bg-sb-hover hover:text-sb-fg'}`}
+                      >
+                        {active && <span aria-hidden className="absolute -left-3 bottom-1.5 top-1.5 w-1 rounded-r-full bg-sb-indicator" />}
+                        <Icon name={navIconName(item.href)} className={`h-5 w-5 ${active ? 'text-sb-indicator' : ''}`} />
+                        <span className={labelClass}>{item.label}</span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
         </nav>
 
-        <div className="shrink-0 border-t border-white/10 p-3">
-          <button
-            type="button"
-            onClick={() => setCollapsed(!collapsed)}
-            aria-label={collapsed ? 'Agrandir le menu' : 'Réduire le menu'}
-            title={collapsed ? 'Agrandir le menu' : 'Réduire le menu'}
-            className={`mb-2 hidden w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white lg:flex ${
-              collapsed ? 'justify-center px-0' : ''
-            }`}
-          >
-            <Icon name={collapsed ? 'chevrons-right' : 'chevrons-left'} />
-            {!collapsed && <span>Réduire le menu</span>}
-          </button>
+        <div className="shrink-0 border-t border-sb-border p-3">
           <UserMenu user={user} onLogout={handleLogout} placement="sidebar" compact={collapsed} />
         </div>
       </aside>
@@ -166,19 +158,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         className="flex min-h-screen flex-col transition-[padding] duration-200 lg:pl-[var(--sidebar-w)]"
         style={{ '--sidebar-w': collapsed ? SIDEBAR_WIDTH_COLLAPSED : SIDEBAR_WIDTH } as CSSProperties}
       >
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-1.5 border-b border-border bg-background/85 px-3 backdrop-blur sm:px-4">
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Afficher le menu"
-            className={`${BAR_BUTTON} lg:hidden`}
-          >
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-1.5 border-b border-tb-border bg-tb-bg/90 px-3 text-tb-fg backdrop-blur sm:px-4">
+          <button type="button" onClick={() => setMobileOpen(true)} aria-label="Afficher le menu" className={`${BAR_BUTTON} lg:hidden`}>
             <Icon name="menu" />
           </button>
           <button
             type="button"
             onClick={() => setCollapsed(!collapsed)}
-            aria-label={collapsed ? 'Agrandir le menu latéral' : 'Réduire le menu latéral'}
+            aria-label={collapsed ? 'Agrandir le menu' : 'Réduire le menu'}
+            title={collapsed ? 'Agrandir le menu' : 'Réduire le menu'}
             className={`${BAR_BUTTON} hidden lg:grid`}
           >
             <Icon name="menu" />
@@ -204,13 +192,24 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
           </nav>
 
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              aria-label="Ouvrir les réglages d'apparence"
+              title="Réglages d'apparence"
+              className={BAR_BUTTON}
+            >
+              <Icon name="sliders" className="h-[18px] w-[18px]" />
+            </button>
             <UserMenu user={user} onLogout={handleLogout} placement="topbar" />
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
+
+      <AppearanceDrawer open={settingsOpen} onClose={closeSettings} collapsed={collapsed} onCollapsedChange={setCollapsed} />
     </div>
   )
 }

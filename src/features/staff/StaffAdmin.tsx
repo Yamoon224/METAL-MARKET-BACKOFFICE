@@ -200,8 +200,23 @@ function StaffTable() {
         rows={rows}
       />
 
-      <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={editing ? 'Modifier le membre' : 'Nouveau membre'} size="md">
-        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      <Modal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title={editing ? 'Modifier le membre' : 'Nouveau membre'}
+        size="md"
+        footer={
+          <>
+            <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
+              Annuler
+            </Button>
+            <Button type="submit" form="staff-form" disabled={isSubmitting}>
+              {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
+            </Button>
+          </>
+        }
+      >
+        <form id="staff-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           {formError && (
             <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
               {formError}
@@ -271,15 +286,6 @@ function StaffTable() {
             Compte actif
           </label>
           <FieldErrors messages={fieldErrors.is_active} />
-
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
-              Annuler
-            </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
-            </Button>
-          </div>
         </form>
       </Modal>
     </div>

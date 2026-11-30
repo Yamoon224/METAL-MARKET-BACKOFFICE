@@ -51,7 +51,7 @@ export default function LoginPage() {
           <p className="mb-4 text-lg font-extrabold leading-none text-brand-900 lg:hidden">
             METAL<span className="text-accent-500"> MARKET</span>
           </p>
-          <h1 className="mb-1 text-xl font-semibold text-brand-900">Connexion</h1>
+          <h1 className="title-gradient mb-1 text-xl font-semibold text-brand-900">Connexion</h1>
           <p className="mb-6 text-sm text-brand-700">Espace administration METAL MARKET</p>
           <Suspense fallback={null}>
             <LoginForm />
