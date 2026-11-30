@@ -48,9 +48,11 @@ export function PeriodFilter({ value, onChange }: PeriodFilterProps) {
   const [from, setFrom] = useState(custom ? value.from : '')
   const [to, setTo] = useState(custom ? value.to : '')
   const [error, setError] = useState<string | null>(null)
+  const [formOpen, setFormOpen] = useState(false)
 
   function pickPreset(period: Period) {
     setError(null)
+    setFormOpen(false)
     onChange(period)
   }
 
@@ -66,10 +68,43 @@ export function PeriodFilter({ value, onChange }: PeriodFilterProps) {
     }
   }
 
+  const showForm = custom || formOpen
+  const pill = (active: boolean) =>
+    `h-[38px] rounded-full border px-3.5 text-sm transition-colors ${
+      active
+        ? 'border-accent-500 bg-accent-soft font-semibold text-accent-600'
+        : 'border-border bg-background text-brand-700 hover:border-accent-400 hover:text-brand-900'
+    }`
+
   return (
-    <div className="flex flex-col gap-2 lg:items-end">
-      <div className="flex flex-wrap items-end gap-3">
-        <form onSubmit={handleSubmit} noValidate aria-label="Période personnalisée" className="flex flex-wrap items-end gap-3">
+    <div className="flex flex-col gap-3 lg:items-end">
+      <div role="group" aria-label="Période" className="flex flex-wrap gap-2">
+        {PERIODS.map((period) => (
+          <button key={period} type="button" aria-pressed={value === period} onClick={() => pickPreset(period)} className={pill(value === period)}>
+            {period} jours
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-pressed={showForm}
+          aria-expanded={showForm}
+          aria-controls="custom-range-form"
+          onClick={() => setFormOpen(!showForm)}
+          className={`inline-flex items-center gap-2 ${pill(showForm)}`}
+        >
+          <Icon name="calendar" className="h-4 w-4" />
+          Personnalisé
+        </button>
+      </div>
+
+      {showForm && (
+        <form
+          id="custom-range-form"
+          onSubmit={handleSubmit}
+          noValidate
+          aria-label="Période personnalisée"
+          className="flex flex-wrap items-end gap-3"
+        >
           <label className="flex flex-col gap-1 text-xs font-medium text-brand-700">
             Du
             <input type="date" value={from} max={to || undefined} onChange={(event) => setFrom(event.target.value)} className={DATE_INPUT} />
@@ -83,29 +118,7 @@ export function PeriodFilter({ value, onChange }: PeriodFilterProps) {
             Appliquer
           </Button>
         </form>
-
-        <div role="group" aria-label="Période" className="flex flex-wrap gap-2">
-          {PERIODS.map((period) => {
-            const active = value === period
-
-            return (
-              <button
-                key={period}
-                type="button"
-                aria-pressed={active}
-                onClick={() => pickPreset(period)}
-                className={`h-[38px] rounded-full border px-3.5 text-sm transition-colors ${
-                  active
-                    ? 'border-accent-500 bg-accent-soft font-semibold text-accent-600'
-                    : 'border-border bg-background text-brand-700 hover:border-accent-400 hover:text-brand-900'
-                }`}
-              >
-                {period} jours
-              </button>
-            )
-          })}
-        </div>
-      </div>
+      )}
 
       {error && (
         <p role="alert" className="text-sm text-red-700">

@@ -30,6 +30,7 @@ export type IconName =
   | 'login'
   | 'list'
   | 'filter'
+  | 'calendar'
   | 'grid'
   | 'wallet'
   | 'alert'
@@ -127,6 +128,12 @@ const PATHS: Record<IconName, ReactNode> = {
   store: <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />,
   plus: <path d="M12 5v14M5 12h14" />,
   x: <path d="M18 6 6 18M6 6l12 12" />,
+  calendar: (
+    <>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </>
+  ),
   filter: <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />,
   list: <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
   grid: (
