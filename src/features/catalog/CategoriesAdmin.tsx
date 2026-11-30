@@ -167,6 +167,16 @@ export function CategoriesAdmin() {
         onClose={() => setModalOpen(false)}
         title={editing ? 'Modifier la catégorie' : 'Nouvelle catégorie'}
         size="md"
+        footer={
+          <>
+            <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
+              Annuler
+            </Button>
+            <Button type="submit" form="category-form" disabled={isSubmitting}>
+              {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
+            </Button>
+          </>
+        }
       >
         <form id="category-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           {formError && (
@@ -247,15 +257,6 @@ export function CategoriesAdmin() {
             />
             Active
           </label>
-
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="secondary" onClick={() => setModalOpen(false)}>
-              Annuler
-            </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Enregistrement…' : 'Enregistrer'}
-            </Button>
-          </div>
         </form>
       </Modal>
     </div>

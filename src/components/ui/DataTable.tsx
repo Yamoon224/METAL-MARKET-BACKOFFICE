@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/ui/Icon'
 import { SearchSelect } from '@/components/ui/SearchSelect'
 import { Fragment, useMemo, useState, type ReactNode } from 'react'
 import {
@@ -63,7 +64,7 @@ function nodeOf(cell: Cell): ReactNode {
 }
 
 const buttonClass =
-  'rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40'
+  'rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent-500 hover:text-accent-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-inherit'
 
 /**
  * Generic data table: sortable columns (ascending, descending, none), search across non-action
@@ -107,7 +108,8 @@ export function DataTable({
     <div>
       {searchable && (
         <div className="mb-3 flex items-center gap-2">
-          <label className="flex w-full items-center gap-2 text-sm sm:w-auto">
+          <label className="relative flex w-full items-center text-sm sm:w-auto">
+            <Icon name="search" className="pointer-events-none absolute left-3 h-4 w-4 text-brand-700" />
             <span className="sr-only">Rechercher dans le tableau</span>
             <input
               type="search"
@@ -117,15 +119,15 @@ export function DataTable({
                 setPage(1)
               }}
               placeholder="Rechercher…"
-              className="w-full rounded-md sm:w-64 border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-accent-500"
+              className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-sm outline-none transition-colors sm:w-72"
             />
           </label>
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-border bg-background">
+      <div className="overflow-x-auto rounded-xl border border-border bg-background shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-border bg-surface text-xs uppercase text-brand-700">
+          <thead className="border-b border-border bg-surface text-xs uppercase tracking-wide text-brand-700">
             <tr>
               {columns.map((column, index) => {
                 const active = sort?.column === index ? sort.direction : null
@@ -171,7 +173,7 @@ export function DataTable({
             ) : (
               visible.map((row) => (
                 <Fragment key={row.key}>
-                  <tr className={`hover:bg-surface ${row.className ?? ''}`}>
+                  <tr className={`hover:bg-accent-soft/60 ${row.className ?? ''}`}>
                     {columns.map((column, index) => (
                       <td key={index} className={`px-4 py-3 ${column.align === 'right' ? 'text-right' : ''}`}>
                         {nodeOf(row.cells[index])}

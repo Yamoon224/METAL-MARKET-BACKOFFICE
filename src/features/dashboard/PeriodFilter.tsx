@@ -1,19 +1,22 @@
-import { Button } from '@/components/ui/Button'
 import { PERIODS, type Period } from './types'
 
 export function PeriodFilter({ value, onChange }: { value: Period; onChange: (period: Period) => void }) {
   return (
-    <div role="group" aria-label="Période" className="flex gap-2">
+    <div role="group" aria-label="Période" className="flex flex-wrap gap-2">
       {PERIODS.map((period) => (
-        <Button
+        <button
           key={period}
-          size="sm"
-          variant={period === value ? 'primary' : 'secondary'}
+          type="button"
           aria-pressed={period === value}
           onClick={() => onChange(period)}
+          className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+            period === value
+              ? 'border-accent-500 bg-accent-soft font-semibold text-accent-600'
+              : 'border-border bg-background text-brand-700 hover:border-accent-400 hover:text-brand-900'
+          }`}
         >
           {period} jours
-        </Button>
+        </button>
       ))}
     </div>
   )
