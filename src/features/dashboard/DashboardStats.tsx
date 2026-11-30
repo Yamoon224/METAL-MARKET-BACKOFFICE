@@ -11,7 +11,7 @@ import { formatFcfa } from '@/lib/currency'
 import { fetchDashboard } from './api'
 import { PeriodFilter } from './PeriodFilter'
 import { SalesChart } from './SalesChart'
-import type { DashboardData, Period } from './types'
+import type { DashboardData, DashboardRange } from './types'
 
 interface Tile {
   label: string
@@ -43,17 +43,17 @@ function lowStockRows(data: DashboardData): Row[] {
 }
 
 export function DashboardStats() {
-  const [days, setDays] = useState<Period>(30)
+  const [range, setRange] = useState<DashboardRange>(30)
   const { data, isLoading, isError } = useQuery({
-    queryKey: ['dashboard', days],
-    queryFn: () => fetchDashboard(days),
+    queryKey: ['dashboard', range],
+    queryFn: () => fetchDashboard(range),
   })
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1>Tableau de bord</h1>
-        <PeriodFilter value={days} onChange={setDays} />
+        <PeriodFilter value={range} onChange={setRange} />
       </div>
 
       {isError && (

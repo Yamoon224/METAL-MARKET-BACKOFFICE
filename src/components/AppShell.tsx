@@ -25,11 +25,12 @@ const COLLAPSE_EVENT = 'mm-sidebar-collapse'
 /** Optional link to the public shop, shown in the top bar when configured. */
 const STORE_URL = process.env.NEXT_PUBLIC_STORE_URL
 
-const SHORTCUTS: { href: string; label: string; icon: IconName }[] = [
-  { href: '/produits', label: 'Ajouter un produit', icon: 'plus' },
-  { href: '/commandes', label: 'Voir les commandes', icon: 'commandes' },
-  { href: '/devis', label: 'Voir les devis', icon: 'devis' },
-  { href: '/ventes-flash', label: 'Voir les ventes flash', icon: 'ventes-flash' },
+/** `label` is the full accessible name; `text` is the short caption shown beside the icon. */
+const SHORTCUTS: { href: string; label: string; text: string; icon: IconName }[] = [
+  { href: '/produits', label: 'Ajouter un produit', text: 'Produit', icon: 'plus' },
+  { href: '/commandes', label: 'Voir les commandes', text: 'Commandes', icon: 'commandes' },
+  { href: '/devis', label: 'Voir les devis', text: 'Devis', icon: 'devis' },
+  { href: '/ventes-flash', label: 'Voir les ventes flash', text: 'Ventes flash', icon: 'ventes-flash' },
 ]
 
 function subscribeToCollapse(callback: () => void) {
@@ -64,6 +65,9 @@ function useSidebarCollapsed(): [boolean, (next: boolean) => void] {
 
   return [collapsed, setCollapsed]
 }
+
+const SHORTCUT_LINK =
+  'flex h-9 items-center justify-center gap-2 rounded-full px-2.5 text-sm font-medium text-tb-muted transition-colors hover:bg-tb-hover hover:text-tb-fg md:px-3.5'
 
 const BAR_BUTTON = 'grid h-9 w-9 place-items-center rounded-full text-tb-muted transition-colors hover:bg-tb-hover hover:text-tb-fg'
 
@@ -174,8 +178,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <nav aria-label="Raccourcis" className="ml-1 hidden items-center gap-0.5 sm:flex">
             {SHORTCUTS.map((shortcut) => (
-              <Link key={shortcut.href} href={shortcut.href} title={shortcut.label} aria-label={shortcut.label} className={BAR_BUTTON}>
+              <Link key={shortcut.href} href={shortcut.href} title={shortcut.label} aria-label={shortcut.label} className={SHORTCUT_LINK}>
                 <Icon name={shortcut.icon} className="h-[18px] w-[18px]" />
+                <span className="hidden whitespace-nowrap md:inline">{shortcut.text}</span>
               </Link>
             ))}
             {STORE_URL && (
@@ -185,9 +190,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 rel="noopener noreferrer"
                 title="Voir la boutique"
                 aria-label="Voir la boutique"
-                className={BAR_BUTTON}
+                className={SHORTCUT_LINK}
               >
                 <Icon name="store" className="h-[18px] w-[18px]" />
+                <span className="hidden whitespace-nowrap md:inline">Boutique</span>
               </a>
             )}
           </nav>
