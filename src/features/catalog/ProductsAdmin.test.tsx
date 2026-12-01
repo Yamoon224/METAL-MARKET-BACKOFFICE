@@ -26,6 +26,7 @@ const PRODUCT: Product = {
   name: 'Fer à béton',
   slug: 'fer-a-beton',
   description: null,
+  option_name: null,
   image_path: null,
   images: [],
   is_featured: false,
