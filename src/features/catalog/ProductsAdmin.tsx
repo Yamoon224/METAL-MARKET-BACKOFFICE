@@ -13,6 +13,7 @@ import { formatFcfa } from '@/lib/currency'
 import { pageWindow } from '@/lib/table/table'
 import { moneyCell } from '@/lib/table/cells'
 import { ApiError } from '@/lib/apiClient'
+import { ProductImportModal } from './ProductImportModal'
 import { MultiImageField } from '@/features/media/MultiImageField'
 import { createProduct, deleteProduct, DEFAULT_PRODUCT_PAGE_SIZE, fetchCategories, fetchProducts, PRODUCT_PAGE_SIZES, updateProduct } from './api'
 import type { Category, Product, ProductFormValues, VariantFormValues } from './types'
@@ -71,6 +72,7 @@ function emptyForm(): ProductFormValues {
     name: '',
     slug: '',
     description: '',
+    option_name: '',
     images: [],
     is_featured: false,
     is_active: true,
@@ -84,6 +86,7 @@ function toFormValues(product: Product): ProductFormValues {
     name: product.name,
     slug: product.slug,
     description: product.description ?? '',
+    option_name: product.option_name ?? '',
     images: product.images ?? (product.image_path ? [product.image_path] : []),
     is_featured: product.is_featured,
     is_active: product.is_active,
@@ -115,6 +118,7 @@ export function ProductsAdmin() {
   const [formError, setFormError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [gridQuery, setGridQuery] = useState('')
+  const [importOpen, setImportOpen] = useState(false)
 
   const view = useSyncExternalStore(subscribeToView, readView, () => 'list' as ViewMode)
 
@@ -264,7 +268,12 @@ export function ProductsAdmin() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold text-brand-900">Produits</h1>
-        <Button onClick={openCreate}>Nouveau produit</Button>
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" onClick={() => setImportOpen(true)}>
+            Importer
+          </Button>
+          <Button onClick={openCreate}>Nouveau produit</Button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -334,6 +343,12 @@ export function ProductsAdmin() {
         window={{ ...pageWindow(total, pageSize, page), page, pages: lastPage }}
         onSize={(size) => setPageSize(size === 'all' ? DEFAULT_PRODUCT_PAGE_SIZE : size)}
         onPage={setPage}
+      />
+
+      <ProductImportModal
+        open={importOpen}
+        onClose={() => setImportOpen(false)}
+        onImported={() => void load(1).then(() => setPage(1))}
       />
 
       <Modal
@@ -455,6 +470,22 @@ export function ProductsAdmin() {
               />
               Actif
             </label>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="product-option-name" className="text-sm font-medium">
+              Nom de l&apos;option des variantes
+            </label>
+            <input
+              id="product-option-name"
+              placeholder="Ex. : Pointure, Taille, Couleur…"
+              value={form.option_name}
+              onChange={(event) => setForm({ ...form, option_name: event.target.value })}
+              className="rounded-full border border-accent-500 px-4 py-2"
+            />
+            <p className="text-xs text-brand-700">
+              Chaque variante ci-dessous sera proposée au client comme une valeur de cette option (ex. 38, 40, 41).
+            </p>
           </div>
 
           <div className="flex flex-col gap-2">

@@ -33,6 +33,7 @@ export interface Product {
   name: string
   slug: string
   description: string | null
+  option_name: string | null
   image_path: string | null
   /** Ordered gallery; the first image is the cover (`image_path`). */
   images: string[]
@@ -55,11 +56,22 @@ export interface VariantFormValues {
   is_active: boolean
 }
 
+export interface ProductImportReport {
+  dry_run: boolean
+  total_rows: number
+  products_created: number
+  products_updated: number
+  variants_created: number
+  variants_updated: number
+  errors: { line: number; product: string | null; message: string }[]
+}
+
 export interface ProductFormValues {
   category_id: string | null
   name: string
   slug: string
   description: string
+  option_name: string
   images: string[]
   is_featured: boolean
   is_active: boolean
