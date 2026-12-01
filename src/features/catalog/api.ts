@@ -1,5 +1,22 @@
 import { adminApiFetch } from '@/lib/adminApiClient'
-import type { Category, CategoryPayload, Paginated, Product, ProductFormValues } from './types'
+import { ApiError, type ApiErrorBody } from '@/lib/apiClient'
+import type { Category, CategoryPayload, Paginated, Product, ProductFormValues, ProductImportReport } from './types'
+
+/** Uploads a CSV / XLSX / SQL file; with `dryRun` the backend only validates and reports. */
+export async function importProducts(file: File, dryRun: boolean): Promise<ProductImportReport> {
+  const body = new FormData()
+  body.append('file', file, file.name)
+  body.append('dry_run', dryRun ? '1' : '0')
+
+  const response = await fetch('/api/admin/products/import', { method: 'POST', body, headers: { Accept: 'application/json' } })
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new ApiError(response.status, data as ApiErrorBody)
+  }
+
+  return data as ProductImportReport
+}
 
 export async function fetchCategories(): Promise<Category[]> {
   const { data } = await adminApiFetch<{ data: Category[] }>('/categories')
@@ -35,6 +52,7 @@ export function toProductPayload(values: ProductFormValues) {
     name: values.name,
     slug: values.slug.trim() === '' ? undefined : values.slug,
     description: values.description.trim() === '' ? null : values.description,
+    option_name: values.option_name.trim() === '' ? null : values.option_name.trim(),
     images: values.images.map((url) => url.trim()).filter((url) => url !== ''),
     is_featured: values.is_featured,
     is_active: values.is_active,
