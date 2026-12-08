@@ -380,14 +380,14 @@ export function ProductsAdmin() {
           </>
         }
       >
-        <form id="product-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        <form id="product-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-3">
           {formError && (
             <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
               {formError}
             </p>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-3">
             <div className="flex flex-col gap-1">
               <label htmlFor="product-category" className="text-sm font-medium">
                 Catégorie
@@ -459,46 +459,47 @@ export function ProductsAdmin() {
             <textarea
               id="product-description"
               placeholder="Décrivez le produit : usage, caractéristiques…"
-              rows={3}
+              rows={2}
               value={form.description}
               onChange={(event) => setForm({ ...form, description: event.target.value })}
               className="rounded-full border border-accent-500 px-4 py-2"
             />
           </div>
 
-          <div className="flex gap-6">
-            <label className="flex items-center gap-2 text-sm">
+          <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+            <div className="flex flex-col gap-1">
+              <label htmlFor="product-option-name" className="text-sm font-medium">
+                Nom de l&apos;option des variantes
+              </label>
               <input
-                type="checkbox"
-                checked={form.is_featured}
-                onChange={(event) => setForm({ ...form, is_featured: event.target.checked })}
+                id="product-option-name"
+                placeholder="Ex. : Pointure, Taille, Couleur…"
+                value={form.option_name}
+                onChange={(event) => setForm({ ...form, option_name: event.target.value })}
+                className="rounded-full border border-accent-500 px-4 py-2"
               />
-              Mis en avant
-            </label>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={form.is_active}
-                onChange={(event) => setForm({ ...form, is_active: event.target.checked })}
-              />
-              Actif
-            </label>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label htmlFor="product-option-name" className="text-sm font-medium">
-              Nom de l&apos;option des variantes
-            </label>
-            <input
-              id="product-option-name"
-              placeholder="Ex. : Pointure, Taille, Couleur…"
-              value={form.option_name}
-              onChange={(event) => setForm({ ...form, option_name: event.target.value })}
-              className="rounded-full border border-accent-500 px-4 py-2"
-            />
-            <p className="text-xs text-brand-700">
-              Chaque variante ci-dessous sera proposée au client comme une valeur de cette option (ex. 38, 40, 41).
-            </p>
+              <p className="text-xs text-brand-700">
+                Chaque variante ci-dessous sera proposée au client comme une valeur de cette option (ex. 38, 40, 41).
+              </p>
+            </div>
+            <div className="flex items-center gap-6 sm:pt-6">
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={form.is_featured}
+                  onChange={(event) => setForm({ ...form, is_featured: event.target.checked })}
+                />
+                Mis en avant
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={form.is_active}
+                  onChange={(event) => setForm({ ...form, is_active: event.target.checked })}
+                />
+                Actif
+              </label>
+            </div>
           </div>
 
           <div className="flex flex-col gap-2">
