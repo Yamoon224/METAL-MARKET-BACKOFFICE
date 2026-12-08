@@ -508,6 +508,14 @@ export function ProductsAdmin() {
                 Ajouter une variante
               </Button>
             </div>
+            <p className="text-xs text-brand-700">
+              Au moins une variante est obligatoire : c&apos;est elle qui porte le prix et le stock du produit.
+            </p>
+            {fieldErrors.variants?.map((message) => (
+              <p key={message} className="text-sm text-red-700">
+                {message}
+              </p>
+            ))}
 
             {form.variants.map((variant, index) => (
               <div key={variant.id ?? `new-${index}`} className="grid gap-2 rounded-md border border-border p-3 sm:grid-cols-6">
@@ -613,6 +621,10 @@ function validateProductForm(form: ProductFormValues): Record<string, string[]> 
   }
   if (form.name.trim() === '') {
     errors.name = ["Nom manquant : il est affiché aux clients et sert à générer l'adresse (slug) du produit."]
+  }
+
+  if (form.variants.length === 0) {
+    errors.variants = ['Ajoutez au moins une variante : le prix et le stock sont définis par variante.']
   }
 
   form.variants.forEach((variant, index) => {
