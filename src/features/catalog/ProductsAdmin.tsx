@@ -524,25 +524,28 @@ export function ProductsAdmin() {
                 />
                 <input
                   aria-label={`Prix variante ${index + 1}`}
-                  placeholder="Prix"
+                  placeholder="Prix en XOF (min. 1000)"
                   type="number"
+                  min={1000}
                   required
-                  value={variant.price}
+                  value={variant.price === 0 ? '' : variant.price}
                   onChange={(event) => updateVariantRow(index, { price: Number(event.target.value) })}
                   className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
                 />
                 <input
                   aria-label={`Stock variante ${index + 1}`}
-                  placeholder="Stock"
+                  placeholder="Stock (quantité disponible)"
                   type="number"
-                  value={variant.stock_quantity}
+                  min={0}
+                  value={variant.stock_quantity === 0 ? '' : variant.stock_quantity}
                   onChange={(event) => updateVariantRow(index, { stock_quantity: Number(event.target.value) })}
                   className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
                 />
                 <input
                   aria-label={`Prix barré variante ${index + 1}`}
-                  placeholder="Prix barré"
+                  placeholder="Prix barré en XOF (facultatif)"
                   type="number"
+                  min={1000}
                   value={variant.compare_at_price ?? ''}
                   onChange={(event) =>
                     updateVariantRow(index, {
