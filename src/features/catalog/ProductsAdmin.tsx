@@ -182,10 +182,23 @@ export function ProductsAdmin() {
     })
   }
 
+  function variantInputClass(index: number, field: string): string {
+    const invalid = fieldErrors[`variants.${index}.${field}`] !== undefined
+    return `rounded-full border px-3 py-1.5 text-sm ${invalid ? 'border-red-500' : 'border-accent-500'}`
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setFieldErrors({})
     setFormError(null)
+
+    const clientErrors = validateProductForm(form)
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors)
+      setFormError('Certains champs obligatoires sont manquants ou invalides. Corrigez-les ci-dessous.')
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -504,7 +517,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.label}
                   onChange={(event) => updateVariantRow(index, { label: event.target.value })}
-                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm sm:col-span-2"
+                  className={`${variantInputClass(index, 'label')} sm:col-span-2`}
                 />
                 <input
                   aria-label={`SKU variante ${index + 1}`}
@@ -512,7 +525,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.sku}
                   onChange={(event) => updateVariantRow(index, { sku: event.target.value })}
-                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
+                  className={variantInputClass(index, 'sku')}
                 />
                 <input
                   aria-label={`Unité variante ${index + 1}`}
@@ -520,7 +533,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.unit}
                   onChange={(event) => updateVariantRow(index, { unit: event.target.value })}
-                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
+                  className={variantInputClass(index, 'unit')}
                 />
                 <input
                   aria-label={`Prix variante ${index + 1}`}
@@ -530,7 +543,7 @@ export function ProductsAdmin() {
                   required
                   value={variant.price === 0 ? '' : variant.price}
                   onChange={(event) => updateVariantRow(index, { price: Number(event.target.value) })}
-                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
+                  className={variantInputClass(index, 'price')}
                 />
                 <input
                   aria-label={`Stock variante ${index + 1}`}
@@ -539,7 +552,7 @@ export function ProductsAdmin() {
                   min={0}
                   value={variant.stock_quantity === 0 ? '' : variant.stock_quantity}
                   onChange={(event) => updateVariantRow(index, { stock_quantity: Number(event.target.value) })}
-                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
+                  className={variantInputClass(index, 'stock_quantity')}
                 />
                 <input
                   aria-label={`Prix barré variante ${index + 1}`}
@@ -552,7 +565,7 @@ export function ProductsAdmin() {
                       compare_at_price: event.target.value === '' ? null : Number(event.target.value),
                     })
                   }
-                  className="rounded-full border border-accent-500 px-3 py-1.5 text-sm"
+                  className={variantInputClass(index, 'compare_at_price')}
                 />
                 <label className="flex items-center gap-2 text-xs">
                   <input
@@ -562,6 +575,14 @@ export function ProductsAdmin() {
                   />
                   Active
                 </label>
+                {Object.entries(fieldErrors)
+                  .filter(([key]) => key.startsWith(`variants.${index}.`))
+                  .flatMap(([, messages]) => messages)
+                  .map((message) => (
+                    <p key={message} className="text-sm text-red-700 sm:col-span-6">
+                      {message}
+                    </p>
+                  ))}
                 <div className="flex items-center justify-end sm:col-span-5">
                   {form.variants.length > 1 && (
                     <ActionIcon
@@ -579,6 +600,47 @@ export function ProductsAdmin() {
       </Modal>
     </div>
   )
+}
+
+const MIN_PRICE = 1000
+
+/** Client-side checks; each message names the missing field and says what it is used for. */
+function validateProductForm(form: ProductFormValues): Record<string, string[]> {
+  const errors: Record<string, string[]> = {}
+
+  if (!form.category_id) {
+    errors.category_id = ['Catégorie manquante : elle sert à classer le produit dans le catalogue de la boutique.']
+  }
+  if (form.name.trim() === '') {
+    errors.name = ["Nom manquant : il est affiché aux clients et sert à générer l'adresse (slug) du produit."]
+  }
+
+  form.variants.forEach((variant, index) => {
+    const key = (field: string) => `variants.${index}.${field}`
+
+    if (variant.label.trim() === '') {
+      errors[key('label')] = ['Libellé manquant : il identifie la variante auprès du client (ex. Ø12 - barre 12 m).']
+    }
+    if (variant.sku.trim() === '') {
+      errors[key('sku')] = ['SKU manquant : référence unique de la variante, utilisée pour le stock et les commandes.']
+    }
+    if (variant.unit.trim() === '') {
+      errors[key('unit')] = ['Unité manquante : précise comment la variante est vendue (ex. barre, sac, pièce).']
+    }
+    if (!Number.isFinite(variant.price) || variant.price < MIN_PRICE) {
+      errors[key('price')] = [`Prix manquant ou trop bas : c'est le prix de vente affiché au client (minimum ${MIN_PRICE} XOF).`]
+    }
+    if (variant.compare_at_price !== null && variant.compare_at_price < MIN_PRICE) {
+      errors[key('compare_at_price')] = [
+        `Prix barré invalide : ancien prix affiché pour montrer une promotion (minimum ${MIN_PRICE} XOF, ou laissez vide).`,
+      ]
+    }
+    if (variant.stock_quantity < 0) {
+      errors[key('stock_quantity')] = ['Stock invalide : la quantité disponible ne peut pas être négative.']
+    }
+  })
+
+  return errors
 }
 
 interface ProductGridProps {
