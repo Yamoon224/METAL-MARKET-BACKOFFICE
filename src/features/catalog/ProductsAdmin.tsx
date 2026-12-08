@@ -519,18 +519,19 @@ export function ProductsAdmin() {
             ))}
 
             {form.variants.map((variant, index) => (
-              <div key={variant.id ?? `new-${index}`} className="grid gap-2 rounded-md border border-border p-3 sm:grid-cols-6">
+              <div key={variant.id ?? `new-${index}`} className="grid gap-2 rounded-md border border-border p-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)_auto_auto] sm:items-center">
                 <input
                   aria-label={`Libellé variante ${index + 1}`}
                   placeholder="Libellé (ex: Ø12 - barre 12 m)"
                   required
                   value={variant.label}
                   onChange={(event) => updateVariantRow(index, { label: event.target.value })}
-                  className={`${variantInputClass(index, 'label')} sm:col-span-2`}
+                  className={variantInputClass(index, 'label')}
                 />
                 <input
                   aria-label={`SKU variante ${index + 1}`}
-                  placeholder="SKU (généré si vide)"
+                  placeholder="SKU (auto)"
+                  title="Référence unique, générée automatiquement si vide"
                   value={variant.sku}
                   onChange={(event) => updateVariantRow(index, { sku: event.target.value })}
                   className={variantInputClass(index, 'sku')}
@@ -545,7 +546,8 @@ export function ProductsAdmin() {
                 />
                 <input
                   aria-label={`Prix variante ${index + 1}`}
-                  placeholder="Prix en XOF (min. 1000)"
+                  placeholder="Prix (min. 1000)"
+                  title="Prix en XOF, minimum 1000"
                   type="number"
                   min={1000}
                   required
@@ -555,7 +557,8 @@ export function ProductsAdmin() {
                 />
                 <input
                   aria-label={`Stock variante ${index + 1}`}
-                  placeholder="Stock (quantité disponible)"
+                  placeholder="Stock"
+                  title="Quantité disponible"
                   type="number"
                   min={0}
                   value={variant.stock_quantity === 0 ? '' : variant.stock_quantity}
@@ -564,7 +567,8 @@ export function ProductsAdmin() {
                 />
                 <input
                   aria-label={`Prix barré variante ${index + 1}`}
-                  placeholder="Prix barré en XOF (facultatif)"
+                  placeholder="Prix barré"
+                  title="Ancien prix en XOF (facultatif, minimum 1000)"
                   type="number"
                   min={1000}
                   value={variant.compare_at_price ?? ''}
@@ -587,11 +591,11 @@ export function ProductsAdmin() {
                   .filter(([key]) => key.startsWith(`variants.${index}.`))
                   .flatMap(([, messages]) => messages)
                   .map((message) => (
-                    <p key={message} className="text-sm text-red-700 sm:col-span-6">
+                    <p key={message} className="text-sm text-red-700 sm:col-span-full">
                       {message}
                     </p>
                   ))}
-                <div className="flex items-center justify-end sm:col-span-5">
+                <div className="flex items-center justify-end">
                   {form.variants.length > 1 && (
                     <ActionIcon
                       icon="trash"
