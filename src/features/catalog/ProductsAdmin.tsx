@@ -529,8 +529,7 @@ export function ProductsAdmin() {
                 />
                 <input
                   aria-label={`SKU variante ${index + 1}`}
-                  placeholder="SKU"
-                  required
+                  placeholder="SKU (généré si vide)"
                   value={variant.sku}
                   onChange={(event) => updateVariantRow(index, { sku: event.target.value })}
                   className={variantInputClass(index, 'sku')}
@@ -632,9 +631,6 @@ function validateProductForm(form: ProductFormValues): Record<string, string[]> 
 
     if (variant.label.trim() === '') {
       errors[key('label')] = ['Libellé manquant : il identifie la variante auprès du client (ex. Ø12 - barre 12 m).']
-    }
-    if (variant.sku.trim() === '') {
-      errors[key('sku')] = ['SKU manquant : référence unique de la variante, utilisée pour le stock et les commandes.']
     }
     if (variant.unit.trim() === '') {
       errors[key('unit')] = ['Unité manquante : précise comment la variante est vendue (ex. barre, sac, pièce).']

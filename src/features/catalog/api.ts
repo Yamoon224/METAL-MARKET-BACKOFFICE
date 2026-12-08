@@ -59,7 +59,7 @@ export function toProductPayload(values: ProductFormValues) {
     variants: values.variants.map((variant) => ({
       ...(variant.id !== undefined ? { id: variant.id } : {}),
       label: variant.label,
-      sku: variant.sku,
+      sku: variant.sku.trim() === '' ? undefined : variant.sku.trim(),
       unit: variant.unit,
       price: variant.price,
       compare_at_price: variant.compare_at_price,
